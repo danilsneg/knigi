@@ -1,0 +1,2 @@
+lib/u2netp.onnx: U-2-Netp, Apache License 2.0, huggingface.co/BritishWerewolf/U-2-Netp
+lib/ort*: onnxruntime-web 1.31.1, MIT License, Microsoft
