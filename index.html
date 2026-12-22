@@ -435,7 +435,7 @@ function keep(){clearTimeout(keepT);keepT=setTimeout(commit,400)}
 const marks=()=>{$('undo').disabled=now<1;$('redo').disabled=now>=past.length-1};
 function step(d){if(cur)return;commit();const n=past[now+d];if(!n)return;now+=d;Object.assign(S,JSON.parse(n.S));({obj,mine,pic,logo}=n);photo=n.photo&&{...n.photo};strokes=n.strokes.map(s=>({...s}));
   const[,w,h]=FORMATS[S.f];if(w!==W||h!==H){W=w;H=h;view.width=base.width=W;view.height=base.height=H;fit()}sync();redrawNow();marks()}
-for(const t of['pointerdown','click'])addEventListener(t,()=>{if(cur&&!held)finishStroke();commit()},true); // быстрые клики подряд не склеиваются в один шаг
+for(const t of['pointerdown','click'])addEventListener(t,e=>{if(e.target===view)return;if(cur&&!held)finishStroke();commit()},true); // быстрые клики подряд не склеиваются в один шаг
 $('undo').onclick=()=>step(-1);$('redo').onclick=()=>step(1);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.code==='KeyZ'&&!/text/.test(e.target.type||'')){e.preventDefault();if($('fixD').open)$('fixU').click();else if(!$('camD').open)step(e.shiftKey?1:-1)}});
 function fit(){const r=$('fit'),k=Math.min(r.clientWidth/W,r.clientHeight/H);view.style.width=Math.max(40,W*k)+'px';view.style.height=Math.max(40,H*k)+'px'}
