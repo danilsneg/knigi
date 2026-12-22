@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Oswald:wght@500;700&display=swap">
 <style>
 :root{
-  --cyan:#00FBFF; --violet:#9062FC; --pink:#FEA9F4; --green:#01CC60; --orange:#FE5A01;
+  --cyan:#00FBFF;
   --ink:#1B0435; --white:#FFFFFF; --check:#DCD5E8;
-  --cyan-s:#00A9C9; --violet-s:#5A2BD0; --pink-s:#E562D3; --green-s:#008F4C; --orange-s:#BF3300;
-  --cyan-t:#00D2E4; --violet-t:#7645E6; --pink-t:#F286E4; --green-t:#00AE52; --orange-t:#DF4700;
+  --cyan-s:#00A9C9; --violet-s:#5A2BD0;
+  --cyan-t:#00D2E4;
   --floor:#E9E7ED; --field:#F3F2F6; --field-up:#EAE8F0; --fill:#D8D2EA; --mute:#655C73; --line:rgba(27,4,53,.16); --veil:rgba(27,4,53,.6); --hide:rgba(27,4,53,.8); --bad:#B3261E;
   --lift:0 1px 2px rgba(27,4,53,.06),0 12px 32px rgba(27,4,53,.10); --art:0 1px 2px rgba(27,4,53,.10),0 18px 44px rgba(27,4,53,.14);
   --f-head:"Oswald","Arial Narrow",sans-serif; --f-text:"Geist","Helvetica Neue",sans-serif;
@@ -91,7 +91,7 @@ input::placeholder{color:var(--mute);opacity:1}
 .fmt i{align-self:center}.fmt small{font-size:var(--t-xs);color:var(--mute);font-variant-numeric:tabular-nums}.fmt span{margin-top:var(--s1);font-weight:500}
 .fmt i{display:block;border:var(--ring) solid currentColor;border-radius:var(--s1);width:var(--w);height:var(--h)}
 .fmt[aria-pressed=true] i{background:var(--ink)}
-#pairs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--s2)}
+#pairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2)}
 .pair{height:var(--pair);border-radius:var(--r-m);overflow:hidden;position:relative;transition:transform var(--fast) var(--ease)}
 .pair canvas{width:100%;height:100%;object-fit:cover;display:block}
 .pair::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--hair) var(--line)}
@@ -179,15 +179,15 @@ dialog .sl{margin-bottom:var(--s4)}
 'use strict';
 const $=i=>document.getElementById(i), css=getComputedStyle(document.documentElement);
 const T=n=>css.getPropertyValue('--'+n).trim();
-const FIVE=[['cyan','Голубой'],['violet','Фиолетовый'],['pink','Розовый'],['green','Зелёный'],['orange','Оранжевый']];
-const INK=['ink','Тёмно-синий'], WHITE=['white','Белый'];
+const BRAND=[['cyan','Бирюзовый'],['ink','Тёмно-синий']], WHITE=['white','Белый'];
+const other=k=>k==='cyan'?'ink':'cyan'; // контур всегда второго цвета, иначе книги сольются
 const FORMATS=[['Квадрат',1080,1080],['История',1080,1920],['Портрет',1080,1440],['Горизонталь',1920,1080],['Баннер',1920,640]];
-/* два вида: fold = складки, box = книги разной толщины */
+/* два вида: fold = складки, box = книги разной толщины (версия 2.0) */
 const LOOK={fold:{thick:30,spread:0,angle:135,colorMode:'same',osize:455,lw:2,gap:17},box:{thick:24,spread:30,angle:-145,colorMode:'rand',osize:460,lw:2.5,gap:0}};
-const S={f:0,view:'fold',shape:'book',thick:30,spread:0,dseed:0,angle:135,colorMode:'same',spines:['cyan','violet','pink','green','orange'],spine:'cyan',
+const S={f:0,view:'fold',shape:'book',thick:30,spread:0,dseed:0,angle:135,colorMode:'same',spines:['cyan','ink'],spine:'cyan',
   cover:'cyan',outline:'ink',bg:'ink',osize:455,lw:2,sticker:false,tilt:0,twist:0,grow:0,gap:17,soft:75,word:'',note:'',comp:'fold',seed:7};
 let W=1080,H=1080,strokes=[],obj=null,pic=null,logo=null;
-const COL={};for(const k of['cyan','violet','pink','green','orange','ink','white'])COL[k]=T(k);
+const COL={};for(const k of['cyan','ink','white'])COL[k]=T(k);
 
 /* ---------- случайность: одна и та же для одного зерна ---------- */
 const rnd=(a,b,c)=>{let h=(S.seed*374761393+a*668265263+b*2147483647+c*1274126177)|0;h=Math.imul(h^h>>>13,1274126177);h^=h>>>16;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
@@ -206,7 +206,7 @@ function finish(contours,img){ // нормали, признак корешка,
   let x0=9,x1=-9,y0=9,y1=-9;for(const c of contours)for(const[x,y]of c){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const cs=contours.map(p=>({p,n:p.map((a,i)=>{const b=p[(i+1)%p.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dy/l,-dx/l]})}));for(const c of cs)c.s=softN(c);
   return{cs,img,box:[x0,y0,x1-x0,y1-y0]}}
-const BOOK=[.77,1,.031],HINGE=.066; // книга в складках: ширина, высота, скругление; сгиб обложки от левого края
+const BOOK=[.77,1,.031]; // книга в складках: ширина, высота, скругление
 function builtin(k){return finish([k==='book'&&S.view==='fold'?rrect(...BOOK):SHAPES[k][1]()],null)}
 
 /* ---------- контур из маски (marching squares с интерполяцией) ---------- */
@@ -295,13 +295,13 @@ const turn=(d,s)=>(S.tilt+S.twist*d/600)*Math.PI/180+(s.fan?s.fan*(d/Math.max(1,
 // порядок: ширина у книг одна, высот четыре, толщина разная, яркая книга примерно одна из шести
 function layerAt(s,i){
   const q=rnd(s.id+S.dseed,i,1),e=rnd(s.id+S.dseed,i,3),m=q<.5?.35+e*.35:q<.85?.9+e*.4:1.5+e*.4,v=S.spread/100,t=Math.max(4,S.thick*(1+(m-1)*v)); // v: 0 все одинаковые, 1 самые разные, толще двух обычных книг не бывает
-  const b=i/6|0,hot=S.colorMode==='rand'&&i>2&&(rnd(s.id,b,5)*6|0)===i%6,list=S.spines.filter(k=>k!==S.spine&&k!==S.bg),key=hot&&list.length?list[rnd(s.id,i,2)*list.length|0]:S.spine;
+  const b=i/6|0,hot=S.colorMode==='rand'&&i>2&&(rnd(s.id,b,5)*6|0)===i%6,list=S.spines.filter(k=>k!==S.spine),key=hot&&list.length?list[rnd(s.id,i,2)*list.length|0]:S.spine;
   let h=rnd(s.id+S.dseed,i,4)*4|0;if(i&&h===(rnd(s.id+S.dseed,i-1,4)*4|0))h=(h+1)%4;
   return{t,key,c:COL[key],sy:S.shape!=='book'?1:1+[0,-.1,-.2,.1][h]*v}}
 // три плоских тона одного цвета: верх чуть темнее обложки, корешок самый тёмный. Без градиентов и бликов
 const RGB={},SIDE={},TOP={};for(const k in COL){const c=RGB[k]=[1,3,5].map(i=>parseInt(COL[k].slice(i,i+2),16));
   const mixTo=(to,m)=>'rgb('+c.map((v,i)=>Math.round(v+(to[i]-v)*m))+')',hi=Math.max(...c),lo=Math.min(...c);
-  if(k==='ink'){SIDE[k]=mixTo([255,255,255],.16);TOP[k]=mixTo([255,255,255],.34)}
+  if(k==='ink'){SIDE[k]=mixTo(RGB.cyan,.28);TOP[k]=mixTo(RGB.cyan,.45)}
   else if(hi-lo<9){SIDE[k]=mixTo(RGB.ink||[27,4,53],.34);TOP[k]=mixTo(RGB.ink||[27,4,53],.12)}
   else{SIDE[k]=T(k+'-s');TOP[k]=T(k+'-t')}}
 
@@ -337,8 +337,8 @@ function slab(g,X,t,key,lw,P){const v=S.angle*Math.PI/180,l=t*Math.SQRT2,vx=Math
   g.beginPath();for(const c of cs)for(let i=0;i<c.length;i++){let a=c[i],b=c[(i+1)%c.length];if((b[0]-a[0])*vy-(b[1]-a[1])*vx<0)[a,b]=[b,a];g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0]+vx,b[1]+vy);g.lineTo(a[0]+vx,a[1]+vy);g.closePath()}g.fill()} // край одним контуром: ровный и в PNG 4×
 /* ---------- содержимое обложки: фото, заголовок, подпись, логотип ---------- */
 function wrap(g,text,max){const out=[];for(const row of text.split('\n')){let l='';for(const w of row.split(/\s+/).filter(Boolean)){const q=l?l+' '+w:w;if(l&&g.measureText(q).width>max){out.push(l);l=w}else l=q}if(l)out.push(l)}return out}
-function cover(g,B){const U=1000,[bx0,by0,bw,bh]=obj.box.map(v=>v*U),tight=S.shape==='oval'||S.shape==='star'||S.shape==='own',m=tight?Math.min(bw,bh)*.24:Math.min(bw,bh)*.085,ink=S.cover==='ink'?COL.white:COL.ink;
-  const hin=S.view==='fold'&&S.shape==='book'?HINGE*U:0;let x=bx0+m+hin*.6,y=by0+m,w=bw-m*2-hin*.6,h=bh-m*2;const title=S.word.trim().toUpperCase(),note=S.note.trim(),wide=bw>bh*1.15,own=S.shape==='own';
+function cover(g,B){const U=1000,[bx0,by0,bw,bh]=obj.box.map(v=>v*U),tight=S.shape==='oval'||S.shape==='star'||S.shape==='own',m=tight?Math.min(bw,bh)*.24:Math.min(bw,bh)*.085,ink=S.cover==='ink'?COL.cyan:COL.ink;
+  let x=bx0+m,y=by0+m,w=bw-m*2,h=bh-m*2;const title=S.word.trim().toUpperCase(),note=S.note.trim(),wide=bw>bh*1.15,own=S.shape==='own';
   g.save();g.translate(B.x,B.y);g.rotate(B.a);g.scale(B.k/U,B.k/U);g.textBaseline='alphabetic';
   if(pic&&!own){const free=!title&&!note&&!logo,[px,py,pw,ph]=free||tight?[bx0,by0,bw,bh]:wide?[bx0+bw*.54,by0,bw*.46,bh]:[bx0,by0,bw,bh*.5],k=Math.max(pw/pic.width,ph/pic.height);
     g.save();g.beginPath();for(const{p}of obj.cs){line(g,p.map(q=>[q[0]*U,q[1]*U]));g.closePath()}g.clip('evenodd');g.beginPath();g.rect(px,py,pw,ph);g.clip();g.imageSmoothingQuality='high';g.drawImage(pic,px+(pw-pic.width*k)/2,py+(ph-pic.height*k)*(pic.height>pic.width?0:.4),pic.width*k,pic.height*k);g.restore();
@@ -366,8 +366,7 @@ function lay(g,s,q,end){if(end<12)return;if(S.view==='fold')return folds(g,s,q,e
 function folds(g,s,q,end){const pitch=b=>Math.max(3,S.gap)*Math.max(.35,b.t/Math.max(4,S.thick));
   for(;q.i<9000;){const b=layerAt(s,q.i),d=q.i?q.d+pitch(b):0;if(d>=end)return;const X={...at(s,d),sy:b.sy},P=q.i?{...at(s,q.d),sy:b.sy}:null,lw=S.lw;slab(g,X,b.t*.2,b.key,lw,P);S.lw=0;face(g,X,b.c,'',false,true);S.lw=lw;pen(g,X,P,0,0);q.d=d;q.i++}}
 function tip(g,s,mute){const X=at(s,total(s)),key=COL[S.cover]?S.cover:S.spine;
-  if(S.view==='fold'){const lw=S.lw;S.lw=lw*1.6;slab(g,X,S.thick,key,S.lw);face(g,X,COL[S.cover]||COL.white,!mute,true);
-    if(lw&&S.shape==='book'){const x=obj.box[0]+HINGE,y=obj.box[1];g.beginPath();line(g,[put(X,[x,y]),put(X,[x,y+obj.box[3]])]);g.stroke()}S.lw=lw;return}
+  if(S.view==='fold'){const lw=S.lw;S.lw=lw*1.6;slab(g,X,S.thick,key,S.lw);face(g,X,COL[S.cover]||COL.white,!mute,true);S.lw=lw;return}
   box(g,X,S.thick,key);face(g,X,COL[S.cover]||COL.white,!mute,true)}
 function paint(g){strokes.forEach((s,i)=>{s.i=0;s.d=0;lay(g,s,s,total(s));tip(g,s,!!cur||i<strokes.length-1)})}
 const fillBg=g=>{g.clearRect(0,0,W,H);if(S.bg!=='none'){g.fillStyle=COL[S.bg];g.fillRect(0,0,W,H)}};
@@ -413,8 +412,8 @@ function compose(kind,keep){S.comp=kind;const R=keep?()=>.5:Math.random,b=obj.bo
   let l=0;for(let i=0;i<=500;i++){const[x,y]=f(i/500),q=s.p[s.p.length-1];if(q)l+=Math.hypot(x-q[0],y-q[1]);s.p.push([x,y,l])}
   strokes=[s];sync();redraw()}
 /* сочетания «фон + книги» */
-const MIX=[['ink','cyan'],['violet','cyan'],['cyan','pink'],['pink','violet'],['orange','pink'],['green','pink'],['white','violet'],['cyan','orange']];
-function mix(i){const[bg,sp]=MIX[i];S.bg=bg;S.spine=sp;if(S.cover!=='own')S.cover=sp;S.outline=S.view==='fold'&&bg!=='white'?bg:'ink'} // в складках линия цвета фона: всего два цвета
+const MIX=[['ink','cyan'],['cyan','ink'],['white','cyan'],['white','ink'],['cyan','cyan'],['ink','ink']];
+function mix(i){const[bg,sp]=MIX[i];S.bg=bg;S.spine=sp;if(S.cover!=='own')S.cover=sp;S.outline=other(sp)}
 
 /* ---------- панель ---------- */
 const btn=(html,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=fn;return b};
@@ -430,19 +429,20 @@ function thumb(o){const c=mk(96,96),g=c.getContext('2d'),keep=[S.lw,S.cover];S.l
 function seg(id,key,opts){for(const[v,n]of opts){const b=btn(n,'',()=>{S[key]=v;sync();redraw()});$(id).append(b);ups.push(()=>{b.setAttribute('aria-pressed',S[key]===v)})}}
 seg('colorMode','colorMode',[['rand','Разные цвета'],['same','Один цвет']]);
 for(const[v,n]of[['fold','Складки'],['box','Разные книги']]){const b=btn(n,'',()=>look(v));$('look').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.view===v))}
-function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);S.outline=v==='fold'&&COL[S.bg]&&S.bg!=='white'&&S.bg!==S.spine?S.bg:'ink';for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);if(S.shape!=='own')obj=builtin(S.shape);
+function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);S.outline=other(S.spine);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);if(S.shape!=='own')obj=builtin(S.shape);
   if(S.comp)compose(v==='fold'?'fold':S.comp==='fold'?'row':S.comp,true);else{sync();redraw()}}
 function chips(id,list,fn,is){for(const[k,n]of list){const b=btn('','chip'+(k==='none'?' none':''),()=>{fn(k);sync();redraw()});if(k!=='none')b.style.setProperty('--k','var(--'+k+')');b.title=n;b.setAttribute('aria-label',n);$(id).append(b);ups.push(()=>b.setAttribute('aria-pressed',is(k)))}}
-chips('card',FIVE,k=>{S.spine=k;if(S.view==='fold'&&S.outline===k)S.outline='ink';if(S.cover!=='own')S.cover=k},k=>S.spine===k);
-chips('outline',[...FIVE,INK],k=>S.outline=k,k=>S.outline===k);
-chips('bg',[...FIVE,INK,WHITE,['none','Прозрачный']],k=>{if(S.view==='fold'&&S.outline===S.bg&&FIVE.concat([INK]).some(c=>c[0]===k))S.outline=k===S.spine?'ink':k;S.bg=k},k=>S.bg===k);
+const book=k=>{S.spine=k;if(S.cover!=='own')S.cover=k};
+chips('card',BRAND,k=>{book(k);S.outline=other(k)},k=>S.spine===k);
+chips('outline',BRAND,k=>{S.outline=k;if(S.colorMode==='same')book(other(k))},k=>S.outline===k);
+chips('bg',[...BRAND,WHITE,['none','Прозрачный']],k=>S.bg=k,k=>S.bg===k);
 for(const[k,u]of Object.entries({thick:' px',angle:'°',spread:' %',osize:' px',lw:' px',tilt:'°',twist:'°',grow:' %',gap:' px',soft:' %'})){const i=$(k),o=i.parentElement.querySelector('output'),put=()=>{o.textContent=k==='spread'&&!S[k]?'нет':String(S[k]).replace('.',',').replace('-','\u2212')+u;track(i,S[k])};i.oninput=()=>{S[k]=+i.value;put();redraw()};ups.push(()=>{i.value=S[k];put()})}
 ups.push(()=>{view.classList.toggle('none',S.bg==='none');if($('word').value!==S.word)$('word').value=S.word;$('fix').hidden=!(photo&&S.shape==='own')});
 /* ---------- вкладки и живые сочетания цветов ---------- */
 const TABS=['obj','text','color','books','line','fmt'];let tab='color';
 function open(k,focus){tab=k;for(const n of TABS){const on=n===k,t=$('t-'+n),p=$('p-'+n);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.classList.toggle('off',!on);p.inert=!on;if(on&&focus)t.focus()}$('tray').scrollTop=0;pairs()}
 TABS.forEach((k,i)=>{$('t-'+k).onclick=()=>open(k);$('t-'+k).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)open(TABS[(i+d+TABS.length)%TABS.length],true)}});
-MIX.forEach(([bg,sp],i)=>{const name=k=>[...FIVE,INK,WHITE].find(c=>c[0]===k)[1].toLowerCase(),b=btn('<canvas width="240" height="120"></canvas>','pair',()=>{mix(i);sync();redraw()});b.setAttribute('aria-label','Фон '+name(bg)+', книги '+name(sp));b.title=b.getAttribute('aria-label');$('pairs').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.bg===bg&&S.spine===sp))});
+MIX.forEach(([bg,sp],i)=>{const name=k=>[...BRAND,WHITE].find(c=>c[0]===k)[1].toLowerCase(),b=btn('<canvas width="240" height="120"></canvas>','pair',()=>{mix(i);sync();redraw()});b.setAttribute('aria-label','Фон '+name(bg)+', книги '+name(sp));b.title=b.getAttribute('aria-label');$('pairs').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.bg===bg&&S.spine===sp))});
 let pairT;function pairs(){clearTimeout(pairT);if(tab==='color')pairT=setTimeout(()=>{if(cur)return pairs();const k=['bg','spine','cover','outline'],was=k.map(n=>S[n]);
   MIX.forEach((_,i)=>{mix(i);const c=$('pairs').children[i].firstChild,g=c.getContext('2d'),r=render(),z=Math.max(172/W,c.height/H),w=W*z,h=H*z;g.imageSmoothingQuality='high';g.fillStyle=COL[S.bg];g.fillRect(0,0,c.width,c.height);g.drawImage(r,0,(c.height-h)*.6,w,h);k.forEach((n,j)=>S[n]=was[j])})},180)} // образцы: ваша же графика в других цветах
 $('sticker').onchange=e=>{S.sticker=e.target.checked;redraw()};ups.push(()=>{$('sticker').checked=S.sticker;$('stL').hidden=S.shape!=='own'});
