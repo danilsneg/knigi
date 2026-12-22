@@ -152,7 +152,7 @@ dialog .sl{margin-bottom:var(--s4)}
 <div class="pane" role="tabpanel" id="p-obj" aria-labelledby="t-obj"><div class="split"><div class="tiles" id="shapes"></div><div class="row"><button class="btn" id="load"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото или SVG</button><button class="btn" id="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Камера</button><button class="btn" id="fix" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Вырез</button></div></div><div class="split"><div class="seg" id="look" role="group" aria-label="Вид графики"></div><label class="ck" id="stL"><input type="checkbox" id="sticker">Белый край, как у наклейки</label></div><input type="file" id="file" accept="image/*,.svg" hidden></div>
 <div class="pane" role="tabpanel" id="p-text" aria-labelledby="t-text"><div class="fields"><input type="text" id="word" maxlength="90" autocomplete="off" aria-label="Текст на обложке" placeholder="Текст на обложке"><input type="text" id="note" maxlength="70" autocomplete="off" aria-label="Подпись" placeholder="Подпись мелко внизу"></div><div class="row"><button class="btn" id="picB"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото на обложку</button><button class="btn" id="picX" hidden>Убрать фото</button><button class="btn" id="logoB">Логотип</button><button class="btn" id="logoX" hidden>Убрать логотип</button></div><input type="file" id="picF" accept="image/*" hidden><input type="file" id="logoF" accept="image/*,.svg" hidden><p id="say2" role="status"></p></div>
 <div class="pane" role="tabpanel" id="p-color" aria-labelledby="t-color"><div id="pairs" role="group" aria-label="Фон"></div></div>
-<div class="pane" role="tabpanel" id="p-books" aria-labelledby="t-books"><div class="sliders"><label class="sl"><span>Размер</span><output></output><input type="range" id="osize" min="120" max="1800" step="10"></label><label class="sl"><span>Глубина</span><output></output><input type="range" id="thick" min="6" max="160"></label><label class="sl"><span>Рандом</span><output></output><input type="range" id="spread" min="0" max="100" step="5"></label><label class="sl"><span>Шаг</span><output></output><input type="range" id="gap" min="0" max="120"></label><label class="sl"><span>Контур</span><output></output><input type="range" id="lw" min="0" max="10" step=".5"></label></div></div>
+<div class="pane" role="tabpanel" id="p-books" aria-labelledby="t-books"><div class="sliders"><label class="sl"><span>Размер</span><output></output><input type="range" id="osize" min="120" max="1800" step="10"></label><label class="sl"><span>Глубина</span><output></output><input type="range" id="thick" min="6" max="100"></label><label class="sl"><span>Рандом</span><output></output><input type="range" id="spread" min="0" max="100" step="5"></label><label class="sl"><span>Шаг</span><output></output><input type="range" id="gap" min="0" max="120"></label><label class="sl"><span>Контур</span><output></output><input type="range" id="lw" min="0" max="4" step=".5"></label></div></div>
 <div class="pane" role="tabpanel" id="p-line" aria-labelledby="t-line"><div class="tiles" id="comps"></div><div class="sliders four"><label class="sl"><span>Плавность</span><output></output><input type="range" id="soft" min="0" max="100"></label><label class="sl"><span>Наклон</span><output></output><input type="range" id="tilt" min="-45" max="45"></label><label class="sl"><span>Закрутка</span><output></output><input type="range" id="twist" min="-90" max="90"></label><label class="sl"><span>Рост к концу</span><output></output><input type="range" id="grow" min="-60" max="60"></label></div></div>
 <div class="pane" role="tabpanel" id="p-fmt" aria-labelledby="t-fmt"><div class="split out"><div id="formats"></div><div class="res"><h2 class="cap">Размер PNG <span id="px"></span></h2><div class="seg" id="zoom"></div></div></div></div>
 </div>
@@ -280,8 +280,9 @@ const turn=(d,s)=>(S.tilt+S.twist*d/600)*Math.PI/180+(s.fan?s.fan*(d/Math.max(1,
 
 /* ---------- книга номер i ---------- */
 // «Рандом» разбрасывает глубину и размер сразу: 0 все одинаковые, 100 глубина от четверти до трёх с половиной, размер примерно от 0,6 до 1,7
+const DEEP=100; // предел глубины любой книги, и с «Рандомом» тоже
 function layerAt(s,i){const v=S.spread/100,q=n=>rnd(s.id+S.dseed,i,n)*2-1,key=S.spine;
-  return{t:Math.max(3,S.thick*Math.exp(q(1)*v*1.25)),z:Math.exp(q(3)*v*.5),key,c:COL[key]}}
+  return{t:Math.min(DEEP,Math.max(3,S.thick*Math.exp(q(1)*v*1.25))),z:Math.exp(q(3)*v*.5),key,c:COL[key]}}
 
 /* ---------- слой по форме объекта ---------- */
 const put=(st,q)=>{const c=Math.cos(st.a)*st.k,s=Math.sin(st.a)*st.k,y=q[1];return[st.x+q[0]*c-y*s,st.y+q[0]*s+y*c]};
@@ -327,14 +328,15 @@ function face(g,B,c,word,solo,flat){
 /* ---------- книги вдоль линии ---------- */
 // «Глубина» это торец каждой книги, «Шаг» это видимая полоска обложки между торцами; торец тянется к предыдущей книге, поэтому виден при любом направлении линии
 const sized=(X,z)=>({...X,k:X.k*z});
-function lay(g,s,q,end){if(end<12)return;const side=b=>b.t*(S.view==='box'?.7:.4),pitch=b=>Math.max(3,side(b)+S.gap);
+const side=b=>b.t*(S.view==='box'?.7:.4); // видимый торец книги вдоль линии
+function lay(g,s,q,end){if(end<12)return;const pitch=b=>Math.max(3,side(b)+S.gap);
   for(;q.i<9000;){const b=layerAt(s,q.i),d=q.i?q.d+pitch(b):0;if(d>=end)return;const X=sized(at(s,d),b.z),P=q.i?sized(at(s,q.d),layerAt(s,q.i-1).z):null,lw=S.lw,N=P||at(s,12),z=(P?1:-1)*side(b)/(Math.hypot(N.x-X.x,N.y-X.y)||1),D=[(N.x-X.x)*z,(N.y-X.y)*z];slab(g,X,b.t*.2,b.key,lw,P,D);pen(g,X,P,0,0,2);S.lw=0;face(g,X,b.c,'',false,true);S.lw=lw;q.d=d;q.i++}}
-// торец передней книги ложится на саму линию, поэтому идёт за мышкой в любую сторону
-function back(s,X,t){const p=at(s,Math.max(0,total(s)-t*Math.SQRT2)),x=p.x-X.x,y=p.y-X.y;return Math.hypot(x,y)<4?null:[x,y]}
-// хвост кончается чуть раньше торца передней книги, иначе две линии контура сливаются в одну жирную
-const tail=s=>total(s)-S.thick*Math.SQRT2-Math.max(4,S.gap*.5);
+// торец передней книги ложится на саму линию и доходит до последней книги хвоста: просвет перед ним такой же, как между остальными
+// торец растёт, пока за ним не поместится ещё одна книга; при большом «Шаге» лишнее делится между торцом и просветом
+function back(s,X,t){const a=side({t}),free=total(s)-s.d-S.gap,p=at(s,Math.max(0,total(s)-(s.i?Math.min(free,a*2+Math.min(S.gap,Math.max(a*1.5,24))):t*Math.SQRT2))),x=p.x-X.x,y=p.y-X.y;return Math.hypot(x,y)<4?null:[x,y]}
+const tail=s=>total(s)-side({t:S.thick})-S.gap;
 function tip(g,s,mute){const X=at(s,total(s)),key=COL[S.cover]?S.cover:S.spine;
-  const lw=S.lw;slab(g,X,S.thick,key,S.lw,undefined,back(s,X,S.thick));pen(g,X,null,0,0,2);if(!S.sticker)S.lw=0;face(g,X,COL[S.cover]||COL.white,!mute,true);S.lw=lw}
+  const lw=S.lw,D=back(s,X,S.thick);slab(g,X,S.thick,key,S.lw,undefined,D);pen(g,X,null,0,0,2);if(!S.sticker)S.lw=0;face(g,X,COL[S.cover]||COL.white,!mute,true);S.lw=lw}
 function paint(g){strokes.forEach((s,i)=>{s.i=0;s.d=0;lay(g,s,s,tail(s));tip(g,s,!!cur||i<strokes.length-1)})}
 const fillBg=g=>{g.clearRect(0,0,W,H);if(S.bg!=='none'){g.fillStyle=COL[S.bg];g.fillRect(0,0,W,H)}};
 let queued=false;
@@ -367,7 +369,7 @@ const COMPS={fold:'Змейка',row:'Ряд',wave:'Волна',corner:'Из у�
 function compose(kind,keep){S.comp=kind;const R=keep?()=>.5:Math.random,b=obj.box,wide=W>H*1.2,m=Math.min(W,H)*.07;
   const fit=(fw,fh)=>Math.min(W*fw/b[2],H*fh/b[3]);let size={wave:wide?fit(.5,.8):fit(.66,.64),corner:wide?fit(.5,.8):fit(.68,.68),drop:wide?fit(.5,.74):fit(.7,.62),arc:wide?fit(.48,.76):fit(.62,.58),fan:wide?fit(.42,.72):fit(.52,.56),loop:wide?fit(.42,.74):fit(.62,.58),fold:455*Math.min(W,H)/1080}[kind];const F=S.view==='fold';if(F&&kind!=='fold')size=Math.min(W,H)*.4;
   S.osize=F?Math.round(size):Math.round((size||Math.min(W,H)*.44)/10)*10;const k=S.osize,w=b[2]*k,h=b[3]*k,u=Math.max(w,h),s=newStroke(0,0);s.id=1;s.p=[];
-  if(F){S.thick=Math.max(6,Math.round(k*30/455));S.gap=Math.max(4,Math.round(k*18/455))}else if(!keep){S.thick=Math.round(u*.05);S.gap=Math.max(6,Math.round(k*16/460))}
+  if(F){S.thick=Math.min(DEEP,Math.max(6,Math.round(k*30/455)));S.gap=Math.max(4,Math.round(k*18/455))}else if(!keep){S.thick=Math.min(DEEP,Math.round(u*.05));S.gap=Math.max(6,Math.round(k*16/460))}
   const ex=W-m-w/2,ey=H-m-h/2,cx=W/2,cy=H/2,j=(R()-.5)*.3;let f,e=[ex,ey];
   if(kind==='fold'){const z=Math.min(W,H)/1080,P=FOLDS.map(([x,y],i)=>[W-1080*z+(x+(i>1&&i<6?(R()-.5)*150:0))*z,H-1080*z+(y+(i>1&&i<6?(R()-.5)*110:0))*z]);f=t=>spline(P,t)}
   if(kind==='row'){const B=(t,a,b,c,d)=>{const q=1-t;return q*q*q*a+3*q*q*t*b+3*q*t*t*c+t*t*t*d};f=t=>[B(t,-14,40,12,66)/100*W,B(t,16,6,64,64)/100*H]}
@@ -393,9 +395,13 @@ let mine=null;{const b=btn('','tile',()=>{if(mine){S.cover='own';pick('own',mine
 function thumb(o){const c=mk(96,96),g=c.getContext('2d'),keep=[S.lw,S.cover];S.lw=0;S.cover='own';const b=o.box,was=obj;obj=o;face(g,{x:48,y:48,a:0,k:92},COL.ink,'');obj=was;[S.lw,S.cover]=keep;return c.toDataURL()}
 function seg(id,key,opts){for(const[v,n]of opts){const b=btn(n,'',()=>{S[key]=v;sync();redraw()});$(id).append(b);ups.push(()=>{b.setAttribute('aria-pressed',S[key]===v)})}}
 for(const[v,n]of[['fold','Окна'],['box','Книги']]){const b=btn(n,'',()=>look(v));$('look').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.view===v))}
-function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);if(S.shape!=='own')obj=builtin(S.shape);
+function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);S.thick=Math.min(DEEP,S.thick);if(S.shape!=='own')obj=builtin(S.shape);
   if(S.comp)compose(v==='fold'?'fold':S.comp==='fold'?'row':S.comp,true);else{sync();redraw()}}
-for(const[k,u]of Object.entries({thick:' px',spread:' %',osize:' px',lw:' px',tilt:'°',twist:'°',grow:' %',gap:' px',soft:' %'})){const i=$(k),o=i.parentElement.querySelector('output'),put=()=>{o.textContent=k==='spread'&&!S[k]?'нет':String(S[k]).replace('.',',').replace('-','\u2212')+u;track(i,S[k])};i.oninput=()=>{S[k]=+i.value;put();redraw()};ups.push(()=>{i.value=S[k];put()})}
+// «Размер» тянет за собой «Глубину» и «Шаг»: книга сохраняет пропорции; поменял глубину сам, дальше держится твоя пропорция
+const PROP={};function follow3d(was){for(const k of['thick','gap']){const p=PROP[k];if(!p||p.now!==S[k]||p.size!==was)PROP[k]={r:S[k]/was};const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,Math.round(PROP[k].r*S.osize)));PROP[k].now=S[k];PROP[k].size=S.osize}
+  // контур тоньше только у мелких книг (до 400 px), крупным он не толстеет
+  if(S.lw){const z=v=>Math.min(1,v/400),p=PROP.lw;if(!p||p.now!==S.lw||p.size!==was)PROP.lw={r:S.lw/z(was)};S.lw=PROP.lw.now=Math.min(4,Math.max(.5,Math.round(PROP.lw.r*z(S.osize)*2)/2));PROP.lw.size=S.osize}}
+for(const[k,u]of Object.entries({thick:' px',spread:' %',osize:' px',lw:' px',tilt:'°',twist:'°',grow:' %',gap:' px',soft:' %'})){const i=$(k),o=i.parentElement.querySelector('output'),put=()=>{o.textContent=k==='spread'&&!S[k]?'нет':String(S[k]).replace('.',',').replace('-','\u2212')+u;track(i,S[k])};i.oninput=()=>{const was=S.osize;S[k]=+i.value;if(k==='osize'){follow3d(was);sync()}else put();redraw()};ups.push(()=>{i.value=S[k];put()})}
 ups.push(()=>{view.classList.toggle('none',S.bg==='none');if($('word').value!==S.word)$('word').value=S.word;$('fix').hidden=!(photo&&S.shape==='own')});
 /* ---------- вкладки и живые сочетания цветов ---------- */
 const TABS=['obj','books','text','color','line','fmt'];let tab='color';
