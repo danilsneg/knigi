@@ -91,20 +91,13 @@ input::placeholder{color:var(--mute);opacity:1}
 .fmt i{align-self:center}.fmt small{font-size:var(--t-xs);color:var(--mute);font-variant-numeric:tabular-nums}.fmt span{margin-top:var(--s1);font-weight:500}
 .fmt i{display:block;border:var(--ring) solid currentColor;border-radius:var(--s1);width:var(--w);height:var(--h)}
 .fmt[aria-pressed=true] i{background:var(--ink)}
-#pairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2)}
+#pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
 .pair{height:var(--pair);border-radius:var(--r-m);overflow:hidden;position:relative;transition:transform var(--fast) var(--ease)}
 .pair canvas{width:100%;height:100%;object-fit:cover;display:block}
 .pair::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--hair) var(--line)}
 .pair[aria-pressed=true]::after{box-shadow:inset 0 0 0 var(--ring) var(--ink),inset 0 0 0 var(--s1) var(--white)}
-.hues{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;justify-content:space-between}
-.hue{display:flex;align-items:center;gap:var(--s2)}
-.hue .cap,.res .cap{color:var(--ink);font-size:var(--t-s);font-weight:500}.hue .cap{margin:0}
-.chips{display:flex;gap:var(--s1)}
-.chip{width:var(--chip);height:var(--chip);border-radius:var(--r-s);display:grid;place-items:center}
-.chip::before{content:"";width:calc(var(--chip) - var(--s2));height:calc(var(--chip) - var(--s2));border-radius:var(--r-pill);background:var(--k);box-shadow:inset 0 0 0 var(--hair) var(--line)}
-.chip[aria-pressed=true]{box-shadow:inset 0 0 0 var(--ring) var(--ink)}
-.chip.none::before,canvas.none{background:repeating-conic-gradient(var(--check) 0 25%,var(--white) 0 50%) 0 0/var(--cell) var(--cell)}
-.chip.none::before{background-size:var(--s3) var(--s3)}
+.res .cap{color:var(--ink);font-size:var(--t-s);font-weight:500}
+canvas.none{background:repeating-conic-gradient(var(--check) 0 25%,var(--white) 0 50%) 0 0/var(--cell) var(--cell)}
 label.ck{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--hit);cursor:pointer}
 label.ck input{appearance:none;-webkit-appearance:none;width:var(--hit);height:var(--s6);border-radius:var(--r-pill);background:var(--fill);margin:0;position:relative;cursor:pointer;transition:background var(--fast)}
 label.ck input::after{content:"";position:absolute;top:var(--s1);left:var(--s1);width:var(--s5);height:var(--s5);border-radius:var(--r-pill);background:var(--white);transition:transform var(--fast) var(--ease)}
@@ -138,15 +131,13 @@ dialog .sl{margin-bottom:var(--s4)}
   .sliders,.sliders.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sl{font-size:var(--t-xs)}
   .fields{grid-template-columns:minmax(0,1fr)}
-  #pairs{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--s3)*-1)}.pair{height:var(--pair-m);flex:0 0 var(--pairw)}
+  .pair{height:var(--pair-m)}
   .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   #shapes{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
   #shapes .tile{width:auto}
   #comps{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--s3)*-1)}
   #comps .tile{flex:none}
   .split>.row{width:100%}.split>.row .btn{flex:1;padding:0 var(--s2)}
-  .hue{width:100%;display:grid;grid-template-columns:var(--pair) minmax(0,1fr)}.hues{gap:var(--s2)}
-  .hue .chips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;justify-items:center}
   .out.split{flex-wrap:wrap}.out #formats{flex:1 1 100%}.res{width:100%;grid-template-columns:1fr auto;align-items:center}
   :root{--fmth:84px}
   #formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.fmt{width:auto}
@@ -161,12 +152,12 @@ dialog .sl{margin-bottom:var(--s4)}
 <div id="tray">
 <div class="pane" role="tabpanel" id="p-obj" aria-labelledby="t-obj"><div class="split"><div class="tiles" id="shapes"></div><div class="row"><button class="btn" id="load"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото или SVG</button><button class="btn" id="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Камера</button><button class="btn" id="fix" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Вырез</button></div></div><div class="split"><div class="seg" id="look" role="group" aria-label="Вид графики"></div><label class="ck" id="stL"><input type="checkbox" id="sticker">Белый край, как у наклейки</label></div><input type="file" id="file" accept="image/*,.svg" hidden></div>
 <div class="pane" role="tabpanel" id="p-text" aria-labelledby="t-text"><div class="fields"><input type="text" id="word" maxlength="90" autocomplete="off" aria-label="Текст на обложке" placeholder="Текст на обложке"><input type="text" id="note" maxlength="70" autocomplete="off" aria-label="Подпись" placeholder="Подпись мелко внизу"></div><div class="row"><button class="btn" id="picB"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото на обложку</button><button class="btn" id="picX" hidden>Убрать фото</button><button class="btn" id="logoB">Логотип</button><button class="btn" id="logoX" hidden>Убрать логотип</button></div><input type="file" id="picF" accept="image/*" hidden><input type="file" id="logoF" accept="image/*,.svg" hidden><p id="say2" role="status"></p></div>
-<div class="pane" role="tabpanel" id="p-color" aria-labelledby="t-color"><div id="pairs" role="group" aria-label="Готовые сочетания"></div><div class="hues"><div class="hue"><h2 class="cap">Книги</h2><div class="chips" id="card"></div></div><div class="hue"><h2 class="cap">Фон</h2><div class="chips" id="bg"></div></div><div class="hue"><h2 class="cap">Контур</h2><div class="chips" id="outline"></div></div><div class="seg" id="colorMode"></div></div></div>
+<div class="pane" role="tabpanel" id="p-color" aria-labelledby="t-color"><div id="pairs" role="group" aria-label="Фон"></div></div>
 <div class="pane" role="tabpanel" id="p-books" aria-labelledby="t-books"><div class="sliders"><label class="sl"><span>Размер</span><output></output><input type="range" id="osize" min="120" max="1800" step="10"></label><label class="sl"><span>Глубина</span><output></output><input type="range" id="thick" min="6" max="160"></label><label class="sl"><span>Разная толщина</span><output></output><input type="range" id="spread" min="0" max="100" step="5"></label><label class="sl"><span>Шаг</span><output></output><input type="range" id="gap" min="0" max="120"></label><label class="sl"><span>Контур</span><output></output><input type="range" id="lw" min="0" max="10" step=".5"></label><label class="sl"><span>Ракурс</span><output></output><input type="range" id="angle" min="-180" max="180" step="5"></label></div></div>
 <div class="pane" role="tabpanel" id="p-line" aria-labelledby="t-line"><div class="tiles" id="comps"></div><div class="sliders four"><label class="sl"><span>Плавность</span><output></output><input type="range" id="soft" min="0" max="100"></label><label class="sl"><span>Наклон</span><output></output><input type="range" id="tilt" min="-45" max="45"></label><label class="sl"><span>Закрутка</span><output></output><input type="range" id="twist" min="-90" max="90"></label><label class="sl"><span>Рост к концу</span><output></output><input type="range" id="grow" min="-60" max="60"></label></div></div>
 <div class="pane" role="tabpanel" id="p-fmt" aria-labelledby="t-fmt"><div class="split out"><div id="formats"></div><div class="res"><h2 class="cap">Размер PNG <span id="px"></span></h2><div class="seg" id="zoom"></div></div></div></div>
 </div>
-<div id="bar"><div id="tabs" role="tablist" aria-label="Настройки"><button class="tab" type="button" role="tab" id="t-obj" aria-controls="p-obj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Объект</button><button class="tab" type="button" role="tab" id="t-text" aria-controls="p-text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Текст</button><button class="tab" type="button" role="tab" id="t-color" aria-controls="p-color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Цвет</button><button class="tab" type="button" role="tab" id="t-books" aria-controls="p-books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM8 7h5v13H8zM14.5 7.6l3.8-1 3.2 12.4-3.8 1z"/></svg>Книги</button><button class="tab" type="button" role="tab" id="t-line" aria-controls="p-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-9 6-9 9-4s6 4 9-6"/></svg>Линия</button><button class="tab" type="button" role="tab" id="t-fmt" aria-controls="p-fmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg>Формат</button></div>
+<div id="bar"><div id="tabs" role="tablist" aria-label="Настройки"><button class="tab" type="button" role="tab" id="t-obj" aria-controls="p-obj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Объект</button><button class="tab" type="button" role="tab" id="t-text" aria-controls="p-text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Текст</button><button class="tab" type="button" role="tab" id="t-color" aria-controls="p-color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Фон</button><button class="tab" type="button" role="tab" id="t-books" aria-controls="p-books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM8 7h5v13H8zM14.5 7.6l3.8-1 3.2 12.4-3.8 1z"/></svg>Книги</button><button class="tab" type="button" role="tab" id="t-line" aria-controls="p-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-9 6-9 9-4s6 4 9-6"/></svg>Линия</button><button class="tab" type="button" role="tab" id="t-fmt" aria-controls="p-fmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg>Формат</button></div>
 <div id="acts"><button class="btn icon" id="undo" aria-label="Отменить" title="Отменить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="btn icon" id="redo" aria-label="Вернуть" title="Вернуть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button><button class="btn icon" id="clear" aria-label="Очистить" title="Очистить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><button class="btn" id="shuffle" aria-label="Перемешать книги" title="Перемешать книги"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.500-1.5 5-3.500M14 9.500C15.2 8 16.5 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span class="wide">Перемешать</span></button><button class="btn main" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Скачать<span class="wide"> PNG</span></span></button></div></div>
 </section>
 <dialog id="camD" aria-label="Камера"><video id="video" autoplay playsinline muted></video>
@@ -179,12 +170,11 @@ dialog .sl{margin-bottom:var(--s4)}
 'use strict';
 const $=i=>document.getElementById(i), css=getComputedStyle(document.documentElement);
 const T=n=>css.getPropertyValue('--'+n).trim();
-const BRAND=[['cyan','Бирюзовый'],['ink','Тёмно-синий']], WHITE=['white','Белый'];
-const other=k=>k==='cyan'?'ink':'cyan'; // контур всегда второго цвета, иначе книги сольются
+const BGS=[['ink','Тёмно-синий'],['cyan','Бирюзовый'],['white','Белый'],['none','Прозрачный']]; // книги всегда бирюзовые, контур тёмно-синий, выбирается только фон
 const FORMATS=[['Квадрат',1080,1080],['История',1080,1920],['Портрет',1080,1440],['Горизонталь',1920,1080],['Баннер',1920,640]];
 /* два вида: fold = складки, box = книги разной толщины (версия 2.0) */
-const LOOK={fold:{thick:30,spread:0,angle:135,colorMode:'same',osize:455,lw:2,gap:17},box:{thick:24,spread:30,angle:-145,colorMode:'rand',osize:460,lw:2.5,gap:0}};
-const S={f:0,view:'fold',shape:'book',thick:30,spread:0,dseed:0,angle:135,colorMode:'same',spines:['cyan','ink'],spine:'cyan',
+const LOOK={fold:{thick:30,spread:0,angle:135,osize:455,lw:2,gap:17},box:{thick:24,spread:30,angle:-145,osize:460,lw:2.5,gap:0}};
+const S={f:0,view:'fold',shape:'book',thick:30,spread:0,dseed:0,angle:135,spine:'cyan',
   cover:'cyan',outline:'ink',bg:'ink',osize:455,lw:2,sticker:false,tilt:0,twist:0,grow:0,gap:17,soft:75,word:'',note:'',comp:'fold',seed:7};
 let W=1080,H=1080,strokes=[],obj=null,pic=null,logo=null;
 const COL={};for(const k of['cyan','ink','white'])COL[k]=T(k);
@@ -195,12 +185,10 @@ const rnd=(a,b,c)=>{let h=(S.seed*374761393+a*668265263+b*2147483647+c*127412617
 /* ---------- формы: контуры в единицах, где большая сторона = 1 ---------- */
 function rrect(w,h,r){const p=[],q=(cx,cy,a)=>{for(let i=0;i<=8;i++){const t=a+i/8*Math.PI/2;p.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}};
   q(w/2-r,h/2-r,0);q(-w/2+r,h/2-r,Math.PI/2);q(-w/2+r,-h/2+r,Math.PI);q(w/2-r,-h/2+r,Math.PI*1.5);return p}
-const oval=()=>Array.from({length:56},(_,i)=>[Math.cos(i/28*Math.PI)*.36,Math.sin(i/28*Math.PI)*.5]);
-const star=()=>{const p=[];for(let i=0;i<10;i++){const r=i%2?.24:.5,a=i/5*Math.PI-Math.PI/2;p.push([Math.cos(a)*r,Math.sin(a)*r])}return p};
 // нормали по короткому куску контура: у фото боковые стороны не рябят
 function softN({p,n}){const N=p.length,len=p.map((a,i)=>Math.hypot(p[(i+1)%N][0]-a[0],p[(i+1)%N][1]-a[1]));
   return n.map((v,i)=>{let x=v[0]*len[i],y=v[1]*len[i];for(const d of[1,-1])for(let r=len[i]/2,j=i,c=0;c<N/4;c++){j=(j+d+N)%N;if((r+=len[j])>.07)break;x+=n[j][0]*len[j];y+=n[j][1]*len[j]}const l=Math.hypot(x,y)||1;return[x/l,y/l]})}
-const SHAPES={card:['Карточка',()=>rrect(1,.7,.1)],book:['Книга',()=>[[-.36,-.5],[.36,-.5],[.36,.5],[-.36,.5]]],oval:['Портал',oval],star:['Звезда',star]};
+const SHAPES={book:['Книга',()=>[[-.36,-.5],[.36,-.5],[.36,.5],[-.36,.5]]]};
 const area=p=>{let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
 function finish(contours,img){ // нормали, признак корешка, рамка
   let x0=9,x1=-9,y0=9,y1=-9;for(const c of contours)for(const[x,y]of c){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
@@ -292,10 +280,10 @@ const scale=d=>Math.min(4,Math.max(.15,1+S.grow/100*d/900));
 const turn=(d,s)=>(S.tilt+S.twist*d/600)*Math.PI/180+(s.fan?s.fan*(d/Math.max(1,total(s))-1):0);
 
 /* ---------- книга номер i: толщина и цвет ---------- */
-// порядок: ширина у книг одна, высот четыре, толщина разная, яркая книга примерно одна из шести
+// порядок: ширина у книг одна, высот четыре, толщина разная, цвет один
 function layerAt(s,i){
   const q=rnd(s.id+S.dseed,i,1),e=rnd(s.id+S.dseed,i,3),m=q<.5?.35+e*.35:q<.85?.9+e*.4:1.5+e*.4,v=S.spread/100,t=Math.max(4,S.thick*(1+(m-1)*v)); // v: 0 все одинаковые, 1 самые разные, толще двух обычных книг не бывает
-  const b=i/6|0,hot=S.colorMode==='rand'&&i>2&&(rnd(s.id,b,5)*6|0)===i%6,list=S.spines.filter(k=>k!==S.spine),key=hot&&list.length?list[rnd(s.id,i,2)*list.length|0]:S.spine;
+  const key=S.spine;
   let h=rnd(s.id+S.dseed,i,4)*4|0;if(i&&h===(rnd(s.id+S.dseed,i-1,4)*4|0))h=(h+1)%4;
   return{t,key,c:COL[key],sy:S.shape!=='book'?1:1+[0,-.1,-.2,.1][h]*v}}
 // три плоских тона одного цвета: верх чуть темнее обложки, корешок самый тёмный. Без градиентов и бликов
@@ -337,7 +325,7 @@ function slab(g,X,t,key,lw,P){const v=S.angle*Math.PI/180,l=t*Math.SQRT2,vx=Math
   g.beginPath();for(const c of cs)for(let i=0;i<c.length;i++){let a=c[i],b=c[(i+1)%c.length];if((b[0]-a[0])*vy-(b[1]-a[1])*vx<0)[a,b]=[b,a];g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0]+vx,b[1]+vy);g.lineTo(a[0]+vx,a[1]+vy);g.closePath()}g.fill()} // край одним контуром: ровный и в PNG 4×
 /* ---------- содержимое обложки: фото, заголовок, подпись, логотип ---------- */
 function wrap(g,text,max){const out=[];for(const row of text.split('\n')){let l='';for(const w of row.split(/\s+/).filter(Boolean)){const q=l?l+' '+w:w;if(l&&g.measureText(q).width>max){out.push(l);l=w}else l=q}if(l)out.push(l)}return out}
-function cover(g,B){const U=1000,[bx0,by0,bw,bh]=obj.box.map(v=>v*U),tight=S.shape==='oval'||S.shape==='star'||S.shape==='own',m=tight?Math.min(bw,bh)*.24:Math.min(bw,bh)*.085,ink=S.cover==='ink'?COL.cyan:COL.ink;
+function cover(g,B){const U=1000,[bx0,by0,bw,bh]=obj.box.map(v=>v*U),tight=S.shape==='own',m=tight?Math.min(bw,bh)*.24:Math.min(bw,bh)*.085,ink=S.cover==='ink'?COL.cyan:COL.ink;
   let x=bx0+m,y=by0+m,w=bw-m*2,h=bh-m*2;const title=S.word.trim().toUpperCase(),note=S.note.trim(),wide=bw>bh*1.15,own=S.shape==='own';
   g.save();g.translate(B.x,B.y);g.rotate(B.a);g.scale(B.k/U,B.k/U);g.textBaseline='alphabetic';
   if(pic&&!own){const free=!title&&!note&&!logo,[px,py,pw,ph]=free||tight?[bx0,by0,bw,bh]:wide?[bx0+bw*.54,by0,bw*.46,bh]:[bx0,by0,bw,bh*.5],k=Math.max(pw/pic.width,ph/pic.height);
@@ -395,7 +383,7 @@ function finishStroke(){tip(bx,cur);strokes.push(cur);cur=null;held=false;show()
 /* ---------- готовые композиции: обложка крупно и целиком в кадре, книги уходят за край ---------- */
 const FOLDS=[[1260,-330],[760,-20],[270,130],[190,470],[560,480],[960,300],[960,610],[590,775]]; // линия утверждённого кадра
 const spline=(P,t)=>{const u=t*(P.length-1),i=Math.min(P.length-2,u|0),k=u-i,a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||c;return[0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*k+(2*a[j]-5*b[j]+4*c[j]-d[j])*k*k+(3*b[j]-a[j]-3*c[j]+d[j])*k*k*k))};
-const COMPS={fold:'Складки',row:'Ряд',wave:'Волна',corner:'Из угла',drop:'Сверху',arc:'Дуга',fan:'Веер',loop:'Петля'};
+const COMPS={fold:'Змейка',row:'Ряд',wave:'Волна',corner:'Из угла',drop:'Сверху',arc:'Дуга',fan:'Веер',loop:'Петля'};
 function compose(kind,keep){S.comp=kind;const R=keep?()=>.5:Math.random,b=obj.box,wide=W>H*1.2,m=Math.min(W,H)*.07;
   const fit=(fw,fh)=>Math.min(W*fw/b[2],H*fh/b[3]);let size={wave:wide?fit(.5,.8):fit(.66,.64),corner:wide?fit(.5,.8):fit(.68,.68),drop:wide?fit(.5,.74):fit(.7,.62),arc:wide?fit(.48,.76):fit(.62,.58),fan:wide?fit(.42,.72):fit(.52,.56),loop:wide?fit(.42,.74):fit(.62,.58),fold:455*Math.min(W,H)/1080}[kind];const F=S.view==='fold';if(F&&kind!=='fold')size=Math.min(W,H)*.4;
   S.osize=F?Math.round(size):Math.round((size||Math.min(W,H)*.44)/10)*10;const k=S.osize,w=b[2]*k,h=b[3]*k,u=Math.max(w,h),s=newStroke(0,0);s.id=1;s.p=[];
@@ -411,9 +399,6 @@ function compose(kind,keep){S.comp=kind;const R=keep?()=>.5:Math.random,b=obj.bo
   if(kind==='loop'){e=[wide?W*.5:W*.46,wide?cy:H*.56];f=t=>{const z=(1-t)*Math.PI*1.1;return[e[0]+Math.sin(z)*W*.34-(1-t)*W*.5,e[1]-(1-Math.cos(z))*H*.2-(1-t)*(1-t)*H*.35]}}
   let l=0;for(let i=0;i<=500;i++){const[x,y]=f(i/500),q=s.p[s.p.length-1];if(q)l+=Math.hypot(x-q[0],y-q[1]);s.p.push([x,y,l])}
   strokes=[s];sync();redraw()}
-/* сочетания «фон + книги» */
-const MIX=[['ink','cyan'],['cyan','ink'],['white','cyan'],['white','ink'],['cyan','cyan'],['ink','ink']];
-function mix(i){const[bg,sp]=MIX[i];S.bg=bg;S.spine=sp;if(S.cover!=='own')S.cover=sp;S.outline=other(sp)}
 
 /* ---------- панель ---------- */
 const btn=(html,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=fn;return b};
@@ -427,29 +412,22 @@ for(const k in SHAPES){const p=SHAPES[k][1]().map(q=>q.map(v=>(16+v*26).toFixed(
 let mine=null;{const b=btn('','tile',()=>{if(mine){S.cover='own';pick('own',mine)}else $('file').click()});$('shapes').append(b);let was;ups.push(()=>{b.setAttribute('aria-pressed',S.shape==='own');if(was===mine&&b.innerHTML)return;was=mine;b.innerHTML=(mine?`<img alt="" src="${thumb(mine)}">`:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7v18M7 16h18"/></svg>')+'<span>Своё</span>'})}
 function thumb(o){const c=mk(96,96),g=c.getContext('2d'),keep=[S.lw,S.cover];S.lw=0;S.cover='own';const b=o.box,was=obj;obj=o;face(g,{x:48,y:48,a:0,k:92},COL.ink,'');obj=was;[S.lw,S.cover]=keep;return c.toDataURL()}
 function seg(id,key,opts){for(const[v,n]of opts){const b=btn(n,'',()=>{S[key]=v;sync();redraw()});$(id).append(b);ups.push(()=>{b.setAttribute('aria-pressed',S[key]===v)})}}
-seg('colorMode','colorMode',[['rand','Разные цвета'],['same','Один цвет']]);
-for(const[v,n]of[['fold','Складки'],['box','Разные книги']]){const b=btn(n,'',()=>look(v));$('look').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.view===v))}
-function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);S.outline=other(S.spine);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);if(S.shape!=='own')obj=builtin(S.shape);
+for(const[v,n]of[['fold','Окна'],['box','Книги']]){const b=btn(n,'',()=>look(v));$('look').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.view===v))}
+function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);if(S.shape!=='own')obj=builtin(S.shape);
   if(S.comp)compose(v==='fold'?'fold':S.comp==='fold'?'row':S.comp,true);else{sync();redraw()}}
-function chips(id,list,fn,is){for(const[k,n]of list){const b=btn('','chip'+(k==='none'?' none':''),()=>{fn(k);sync();redraw()});if(k!=='none')b.style.setProperty('--k','var(--'+k+')');b.title=n;b.setAttribute('aria-label',n);$(id).append(b);ups.push(()=>b.setAttribute('aria-pressed',is(k)))}}
-const book=k=>{S.spine=k;if(S.cover!=='own')S.cover=k};
-chips('card',BRAND,k=>{book(k);S.outline=other(k)},k=>S.spine===k);
-chips('outline',BRAND,k=>{S.outline=k;if(S.colorMode==='same')book(other(k))},k=>S.outline===k);
-chips('bg',[...BRAND,WHITE,['none','Прозрачный']],k=>S.bg=k,k=>S.bg===k);
 for(const[k,u]of Object.entries({thick:' px',angle:'°',spread:' %',osize:' px',lw:' px',tilt:'°',twist:'°',grow:' %',gap:' px',soft:' %'})){const i=$(k),o=i.parentElement.querySelector('output'),put=()=>{o.textContent=k==='spread'&&!S[k]?'нет':String(S[k]).replace('.',',').replace('-','\u2212')+u;track(i,S[k])};i.oninput=()=>{S[k]=+i.value;put();redraw()};ups.push(()=>{i.value=S[k];put()})}
 ups.push(()=>{view.classList.toggle('none',S.bg==='none');if($('word').value!==S.word)$('word').value=S.word;$('fix').hidden=!(photo&&S.shape==='own')});
 /* ---------- вкладки и живые сочетания цветов ---------- */
 const TABS=['obj','text','color','books','line','fmt'];let tab='color';
 function open(k,focus){tab=k;for(const n of TABS){const on=n===k,t=$('t-'+n),p=$('p-'+n);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.classList.toggle('off',!on);p.inert=!on;if(on&&focus)t.focus()}$('tray').scrollTop=0;pairs()}
 TABS.forEach((k,i)=>{$('t-'+k).onclick=()=>open(k);$('t-'+k).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)open(TABS[(i+d+TABS.length)%TABS.length],true)}});
-MIX.forEach(([bg,sp],i)=>{const name=k=>[...BRAND,WHITE].find(c=>c[0]===k)[1].toLowerCase(),b=btn('<canvas width="240" height="120"></canvas>','pair',()=>{mix(i);sync();redraw()});b.setAttribute('aria-label','Фон '+name(bg)+', книги '+name(sp));b.title=b.getAttribute('aria-label');$('pairs').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.bg===bg&&S.spine===sp))});
-let pairT;function pairs(){clearTimeout(pairT);if(tab==='color')pairT=setTimeout(()=>{if(cur)return pairs();const k=['bg','spine','cover','outline'],was=k.map(n=>S[n]);
-  MIX.forEach((_,i)=>{mix(i);const c=$('pairs').children[i].firstChild,g=c.getContext('2d'),r=render(),z=Math.max(172/W,c.height/H),w=W*z,h=H*z;g.imageSmoothingQuality='high';g.fillStyle=COL[S.bg];g.fillRect(0,0,c.width,c.height);g.drawImage(r,0,(c.height-h)*.6,w,h);k.forEach((n,j)=>S[n]=was[j])})},180)} // образцы: ваша же графика в других цветах
+BGS.forEach(([k,n])=>{const b=btn('<canvas width="240" height="120"></canvas>','pair',()=>{S.bg=k;sync();redraw()});if(k==='none')b.firstChild.className='none';b.title='Фон: '+n.toLowerCase();b.setAttribute('aria-label',b.title);$('pairs').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.bg===k))});
+let pairT;function pairs(){clearTimeout(pairT);if(tab==='color')pairT=setTimeout(()=>{if(cur)return pairs();const was=S.bg;BGS.forEach(([k],i)=>{S.bg=k;const c=$('pairs').children[i].firstChild,g=c.getContext('2d'),r=render(),z=Math.max(172/W,c.height/H),w=W*z,h=H*z;g.imageSmoothingQuality='high';g.clearRect(0,0,c.width,c.height);if(k!=='none'){g.fillStyle=COL[k];g.fillRect(0,0,c.width,c.height)}g.drawImage(r,0,(c.height-h)*.6,w,h)});S.bg=was},180)} // образцы: ваша же графика на другом фоне
 $('sticker').onchange=e=>{S.sticker=e.target.checked;redraw()};ups.push(()=>{$('sticker').checked=S.sticker;$('stL').hidden=S.shape!=='own'});
 $('word').oninput=e=>{S.word=e.target.value;redraw()};$('note').oninput=e=>{S.note=e.target.value;redraw()};ups.push(()=>{if($('note').value!==S.note)$('note').value=S.note;$('picX').hidden=!pic;$('logoX').hidden=!logo});
 async function pics(f,set){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);try{await opened(im,u);const iw=im.naturalWidth||600,ih=im.naturalHeight||600,k=/svg/.test(f.type)?1400/Math.max(iw,ih):Math.min(1,1600/Math.max(iw,ih)),c=mk(Math.max(1,Math.round(iw*k)),Math.max(1,Math.round(ih*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(c);$('say2').textContent=''}catch(e){$('say2').textContent='Файл не открылся. Подойдут PNG, JPG, WebP, логотип ещё и SVG.'}URL.revokeObjectURL(u);sync();redraw()}
 for(const[k,set]of[['pic',c=>pic=c],['logo',c=>logo=c]]){$(k+'B').onclick=()=>$(k+'F').click();$(k+'F').onchange=e=>{pics(e.target.files[0],set);e.target.value=''};$(k+'X').onclick=()=>{set(null);sync();redraw()}}
-$('shuffle').onclick=()=>{S.seed=Math.random()*1e6|0;if(S.view==='fold'){if(S.comp)return compose(S.comp);if(S.colorMode==='same'&&!S.spread){const was=MIX.findIndex(([b,k])=>b===S.bg&&k===S.spine);mix((was+1+(Math.random()*(MIX.length-1)|0))%MIX.length)}}sync();redraw()};
+$('shuffle').onclick=()=>{S.seed=Math.random()*1e6|0;if(S.view==='fold'){if(S.comp)return compose(S.comp);if(!S.spread){const i=BGS.findIndex(([k])=>k===S.bg);S.bg=BGS[(i+1)%3][0]}}sync();redraw()};
 $('clear').onclick=()=>{strokes=[];S.comp=null;sync();redraw()};
 /* ---------- история: снимок после каждого изменения, ползунок и набор текста склеиваются в один шаг ---------- */
 let past=[],now=-1,keepT;
@@ -501,7 +479,7 @@ $('save').onclick=()=>render(zoom).toBlob(b=>{if(!b)return say('Такой бо�
 
 obj=builtin('book');open('color');setFormat(0);compose('fold',true);say('Зажмите и ведите по холсту');
 document.fonts.load('700 1em Oswald','ДАЙ').then(redraw,()=>{});
-if(/[?&]test/.test(location.search))window.__g={S,look,mix,pics,setPic:c=>pic=c,setLogo:c=>logo=c,pick,builtin,sync,redraw,redrawNow,compose,setFormat,render,takeFile:useFile,get obj(){return obj},get strokes(){return strokes},set strokes(v){strokes=v},newStroke,addPt};
+if(/[?&]test/.test(location.search))window.__g={S,look,mix:i=>S.bg=BGS[i][0],pics,setPic:c=>pic=c,setLogo:c=>logo=c,pick,builtin,sync,redraw,redrawNow,compose,setFormat,render,takeFile:useFile,get obj(){return obj},get strokes(){return strokes},set strokes(v){strokes=v},newStroke,addPt};
 </script>
 </body>
 </html>
