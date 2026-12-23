@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Oswald:wght@500;700&display=swap">
 <style>
 :root{
-  --cyan:#00FBFF;
+  --cyan:#00FBFF; --orange:#FE5A01; --pink:#FEA9F4; --violet:#9062FC;
   --ink:#1B0435; --white:#FFFFFF; --check:#DCD5E8;
   --violet-s:#5A2BD0;
   --floor:#E9E7ED; --field:#F3F2F6; --field-up:#EAE8F0; --fill:#D8D2EA; --mute:#655C73; --line:rgba(27,4,53,.16); --veil:rgba(27,4,53,.6); --hide:rgba(27,4,53,.8); --bad:#B3261E;
@@ -28,8 +28,7 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
 :focus-visible{outline:var(--ring) solid var(--violet-s);outline-offset:var(--ring)}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:var(--ico);height:var(--ico);flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* холст */
-#stage{min-width:0;min-height:0;padding:var(--s5) var(--s5) var(--s4);display:grid}
+#stage{min-width:0;min-height:0;padding:var(--s5) var(--s5) var(--s4);display:grid;touch-action:none;cursor:crosshair}
 #fit{display:grid;place-items:center;min-width:0;min-height:0;position:relative}
 #view{touch-action:none;cursor:crosshair;display:block;box-shadow:var(--art)}
 #hint{position:absolute;left:0;right:0;top:50%;text-align:center;pointer-events:none;font:500 var(--t-h)/1.2 var(--f-text);margin:0;color:var(--white);padding:0 var(--s6)}
@@ -38,7 +37,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap
 #status.off{opacity:0}
 #status.bad{background:var(--bad)}
 body.drop #fit{outline:var(--ring) dashed var(--violet-s);outline-offset:var(--s2);border-radius:var(--r-m)}
-/* док */
 #dock{width:min(100% - var(--s5)*2,var(--dock));margin:0 auto var(--s5);background:var(--white);border-radius:var(--r-l);box-shadow:var(--lift);padding:var(--s4);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);min-width:0}
 #tray{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .pane{grid-area:1/1;display:grid;gap:var(--s3);align-content:center;min-width:0;transition:opacity var(--fast)}
@@ -57,7 +55,6 @@ body.drop #fit{outline:var(--ring) dashed var(--violet-s);outline-offset:var(--s
 .btn.main:hover{background:var(--violet-s)}
 .btn:disabled{color:var(--mute);opacity:.45;cursor:default;transform:none;background:var(--field)}
 .btn.main:disabled{background:var(--ink);color:var(--white)}
-/* поля */
 .cap{font-size:var(--t-xs);color:var(--mute);margin:0 0 var(--s2);font-weight:400}
 .sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
 .sliders.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -73,9 +70,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--knob
 input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--knob);height:var(--knob);border-radius:var(--r-pill);background:var(--white);border:var(--ring) solid var(--ink)}
 input[type=text]{width:100%;height:var(--hit);border:0;border-radius:var(--r-m);padding:0 var(--s4);background:var(--field);transition:background var(--fast)}
-input[type=text]:hover{background:var(--field-up)}
-input::placeholder{color:var(--mute);opacity:1}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+textarea{width:100%;height:100%;min-height:calc(var(--hit)*2 + var(--s2));border:0;border-radius:var(--r-m);padding:var(--s3) var(--s4);background:var(--field);resize:none;font:inherit;color:inherit;transition:background var(--fast)}
+.stack{display:grid;gap:var(--s2);align-content:start}
+textarea:hover,input[type=text]:hover{background:var(--field-up)}
+textarea::placeholder,input::placeholder{color:var(--mute);opacity:1}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:var(--s2)}
 .seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--field);border-radius:var(--r-m);padding:var(--s1)}
 .seg button{min-height:calc(var(--hit) - var(--s2));padding:0 var(--s3);border-radius:var(--r-s);font-size:var(--t-s);color:var(--mute);white-space:nowrap}
 .seg button:hover{color:var(--ink)}
@@ -90,7 +89,8 @@ input::placeholder{color:var(--mute);opacity:1}
 .fmt i{align-self:center}.fmt small{font-size:var(--t-xs);color:var(--mute);font-variant-numeric:tabular-nums}.fmt span{margin-top:var(--s1);font-weight:500}
 .fmt i{display:block;border:var(--ring) solid currentColor;border-radius:var(--s1);width:var(--w);height:var(--h)}
 .fmt[aria-pressed=true] i{background:var(--ink)}
-#pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+#pairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2)}
+#bgOwn span{display:none}#bgOwn.empty{background:var(--field)}#bgOwn.empty canvas{display:none}#bgOwn.empty span{display:grid;justify-items:center;gap:var(--s1);font-size:var(--t-s)}
 .pair{height:var(--pair);border-radius:var(--r-m);overflow:hidden;position:relative;transition:transform var(--fast) var(--ease)}
 .pair canvas{width:100%;height:100%;object-fit:cover;display:block}
 .pair::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--hair) var(--line)}
@@ -101,8 +101,8 @@ label.ck{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--h
 label.ck input{appearance:none;-webkit-appearance:none;width:var(--hit);height:var(--s6);border-radius:var(--r-pill);background:var(--fill);margin:0;position:relative;cursor:pointer;transition:background var(--fast)}
 label.ck input::after{content:"";position:absolute;top:var(--s1);left:var(--s1);width:var(--s5);height:var(--s5);border-radius:var(--r-pill);background:var(--white);transition:transform var(--fast) var(--ease)}
 label.ck input:checked{background:var(--ink)}label.ck input:checked::after{transform:translateX(var(--s4))}
-#say2{margin:0;font-size:var(--t-s);color:var(--bad)}
-#say2:empty{display:none}
+#say2,#say3{margin:0;font-size:var(--t-s);color:var(--bad)}
+#say2:empty,#say3:empty{display:none}
 .out.split{flex-wrap:nowrap}.out #formats{flex:1}.res{display:grid;gap:var(--s2)}.res .cap{margin:0}#px{font-variant-numeric:tabular-nums;font-weight:400}
 .split{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;justify-content:space-between}
 dialog{border:0;border-radius:var(--r-l);padding:var(--s4);max-width:min(94vw,calc(var(--cam) + var(--s6)*2));color:var(--ink);background:var(--white)}
@@ -121,6 +121,7 @@ dialog .sl{margin-bottom:var(--s4)}
   #stage{padding:var(--s3)}
   #dock{width:100%;margin:0;border-radius:var(--r-l) var(--r-l) 0 0;padding:var(--s3) var(--s3) max(var(--s2),env(safe-area-inset-bottom));gap:var(--s3)}
   #bar{display:contents}
+  #mode{order:-2}
   #acts{order:-1;gap:var(--s2)}
   #save{flex:1}
   #tabs{order:1;justify-content:space-between}
@@ -130,7 +131,7 @@ dialog .sl{margin-bottom:var(--s4)}
   .sliders,.sliders.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sl{font-size:var(--t-xs)}
   .fields{grid-template-columns:minmax(0,1fr)}
-  .pair{height:var(--pair-m)}
+  .pair{height:var(--pair-m)}#bgOwn.empty svg{display:none}
   .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   #shapes{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
   #shapes .tile{width:auto}
@@ -148,15 +149,16 @@ dialog .sl{margin-bottom:var(--s4)}
 <h1 class="sr">Создание графики</h1>
 <main id="stage"><div id="fit"><canvas id="view" aria-label="Холст: ведите мышкой, за обложкой складываются книги"></canvas><p id="hint">Зажмите и ведите по холсту</p><p id="status" role="status">Зажмите и ведите по холсту</p></div></main>
 <section id="dock" aria-label="Инструменты">
+<div class="seg" id="mode" role="group" aria-label="Что делаем"></div>
 <div id="tray">
-<div class="pane" role="tabpanel" id="p-obj" aria-labelledby="t-obj"><div class="split"><div class="tiles" id="shapes"></div><div class="row"><button class="btn" id="load"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото или SVG</button><button class="btn" id="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Камера</button><button class="btn" id="fix" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Вырез</button></div></div><div class="split"><div class="seg" id="look" role="group" aria-label="Вид графики"></div><label class="ck" id="stL"><input type="checkbox" id="sticker">Белый край, как у наклейки</label></div><input type="file" id="file" accept="image/*,.svg" hidden></div>
-<div class="pane" role="tabpanel" id="p-text" aria-labelledby="t-text"><div class="fields"><input type="text" id="word" maxlength="90" autocomplete="off" aria-label="Текст на обложке" placeholder="Текст на обложке"><input type="text" id="note" maxlength="70" autocomplete="off" aria-label="Подпись" placeholder="Подпись мелко внизу"></div><div class="row"><button class="btn" id="picB"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото на обложку</button><button class="btn" id="picX" hidden>Убрать фото</button><button class="btn" id="logoB">Логотип</button><button class="btn" id="logoX" hidden>Убрать логотип</button></div><input type="file" id="picF" accept="image/*" hidden><input type="file" id="logoF" accept="image/*,.svg" hidden><p id="say2" role="status"></p></div>
-<div class="pane" role="tabpanel" id="p-color" aria-labelledby="t-color"><div id="pairs" role="group" aria-label="Фон"></div></div>
-<div class="pane" role="tabpanel" id="p-books" aria-labelledby="t-books"><div class="sliders"><label class="sl"><span>Размер</span><output></output><input type="range" id="osize" min="120" max="1800" step="10"></label><label class="sl"><span>Глубина</span><output></output><input type="range" id="thick" min="6" max="100"></label><label class="sl"><span>Рандом</span><output></output><input type="range" id="spread" min="0" max="100" step="5"></label><label class="sl"><span>Шаг</span><output></output><input type="range" id="gap" min="0" max="120"></label><label class="sl"><span>Контур</span><output></output><input type="range" id="lw" min="0" max="4" step=".5"></label></div></div>
+<div class="pane" role="tabpanel" id="p-obj" aria-labelledby="t-obj"><div class="split" id="objP"><div class="tiles" id="shapes"></div><div class="row"><button class="btn" id="load"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото или SVG</button><button class="btn" id="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Камера</button><button class="btn" id="fix" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Вырез</button></div></div><div class="split"><div class="seg" id="look" role="group" aria-label="Вид графики"></div><label class="ck" id="stL"><input type="checkbox" id="sticker">Белый край, как у наклейки</label></div><input type="file" id="file" accept="image/*,.svg" hidden></div>
+<div class="pane" role="tabpanel" id="p-text" aria-labelledby="t-text"><div class="fields" id="cardP" hidden><textarea id="word" maxlength="240" aria-label="Текст на карточке" placeholder="Текст на карточке"></textarea><div class="stack"><input type="text" id="note" maxlength="70" autocomplete="off" aria-label="Подпись" placeholder="Подпись мелко внизу"><div class="row"><div class="seg" id="plate" role="group" aria-label="Формат карточки"></div><button class="btn" id="logoB">Логотип</button><button class="btn" id="logoX" hidden>Убрать логотип</button></div></div></div><div class="row" id="coverP"><button class="btn" id="picB"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg>Фото на обложку</button><button class="btn" id="picX" hidden>Убрать фото</button></div><input type="file" id="picF" accept="image/*" hidden><input type="file" id="logoF" accept="image/*,.svg" hidden><p id="say2" role="status"></p></div>
+<div class="pane" role="tabpanel" id="p-color" aria-labelledby="t-color"><div id="pairs" role="group" aria-label="Фон"></div><input type="file" id="bgF" accept="image/*" hidden><p id="say3" role="status"></p></div>
+<div class="pane" role="tabpanel" id="p-books" aria-labelledby="t-books"><div class="sliders"><label class="sl"><span>Размер</span><output></output><input type="range" id="osize" min="120" max="1800" step="10"></label><label class="sl"><span>Глубина</span><output></output><input type="range" id="thick" min="6" max="100"></label><label class="sl"><span>Рандом размера</span><output></output><input type="range" id="spread" min="0" max="100" step="5"></label><label class="sl"><span>Шаг</span><output></output><input type="range" id="gap" min="0" max="120"></label><label class="sl"><span>Контур</span><output></output><input type="range" id="lw" min="0" max="4" step=".5"></label><label class="sl"><span>Рандом цвета</span><output></output><input type="range" id="hues" min="0" max="100" step="5"></label></div></div>
 <div class="pane" role="tabpanel" id="p-line" aria-labelledby="t-line"><div class="tiles" id="comps"></div><div class="sliders four"><label class="sl"><span>Плавность</span><output></output><input type="range" id="soft" min="0" max="100"></label><label class="sl"><span>Наклон</span><output></output><input type="range" id="tilt" min="-45" max="45"></label><label class="sl"><span>Закрутка</span><output></output><input type="range" id="twist" min="-90" max="90"></label><label class="sl"><span>Рост к концу</span><output></output><input type="range" id="grow" min="-60" max="60"></label></div></div>
 <div class="pane" role="tabpanel" id="p-fmt" aria-labelledby="t-fmt"><div class="split out"><div id="formats"></div><div class="res"><h2 class="cap">Размер PNG <span id="px"></span></h2><div class="seg" id="zoom"></div></div></div></div>
 </div>
-<div id="bar"><div id="tabs" role="tablist" aria-label="Разделы"><button class="tab" type="button" role="tab" id="t-obj" aria-controls="p-obj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Объект</button><button class="tab" type="button" role="tab" id="t-books" aria-controls="p-books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>Настройки</button><button class="tab" type="button" role="tab" id="t-text" aria-controls="p-text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Текст</button><button class="tab" type="button" role="tab" id="t-color" aria-controls="p-color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Фон</button><button class="tab" type="button" role="tab" id="t-line" aria-controls="p-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-9 6-9 9-4s6 4 9-6"/></svg>Линия</button><button class="tab" type="button" role="tab" id="t-fmt" aria-controls="p-fmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg>Формат</button></div>
+<div id="bar"><div id="tabs" role="tablist" aria-label="Разделы"><button class="tab" type="button" role="tab" id="t-obj" aria-controls="p-obj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Объект</button><button class="tab" type="button" role="tab" id="t-books" aria-controls="p-books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>Настройки</button><button class="tab" type="button" role="tab" id="t-text" aria-controls="p-text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg><span id="textT">Обложка</span></button><button class="tab" type="button" role="tab" id="t-color" aria-controls="p-color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Фон</button><button class="tab" type="button" role="tab" id="t-line" aria-controls="p-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-9 6-9 9-4s6 4 9-6"/></svg>Линия</button><button class="tab" type="button" role="tab" id="t-fmt" aria-controls="p-fmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg>Формат</button></div>
 <div id="acts"><button class="btn icon" id="undo" aria-label="Отменить" title="Отменить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="btn icon" id="redo" aria-label="Вернуть" title="Вернуть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button><button class="btn icon" id="clear" aria-label="Очистить" title="Очистить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><button class="btn" id="shuffle" aria-label="Перемешать книги" title="Перемешать книги"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.500-1.5 5-3.500M14 9.500C15.2 8 16.5 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span class="wide">Перемешать</span></button><button class="btn main" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Скачать<span class="wide"> PNG</span></span></button></div></div>
 </section>
 <dialog id="camD" aria-label="Камера"><video id="video" autoplay playsinline muted></video>
@@ -169,34 +171,69 @@ dialog .sl{margin-bottom:var(--s4)}
 'use strict';
 const $=i=>document.getElementById(i), css=getComputedStyle(document.documentElement);
 const T=n=>css.getPropertyValue('--'+n).trim();
-const BGS=[['ink','Тёмно-синий'],['cyan','Бирюзовый'],['white','Белый'],['none','Прозрачный']]; // книги всегда бирюзовые, контур тёмно-синий, выбирается только фон
+const BGS=[['ink','Тёмно-синий'],['cyan','Бирюзовый'],['white','Белый'],['none','Прозрачный'],['photo','Своё фото']];let bgPic=null;
+const ACC=['orange','pink','violet'];
 const FORMATS=[['Квадрат',1080,1080],['История',1080,1920],['Портрет',1080,1440],['Горизонталь',1920,1080],['Баннер',1920,640]];
-/* два вида: fold = окна, box = книги разной толщины с прямыми углами */
 const LOOK={fold:{thick:30,spread:0,osize:455,lw:2,gap:18},box:{thick:28,spread:25,osize:460,lw:2,gap:16}};
-const S={f:0,view:'fold',shape:'book',thick:30,spread:0,dseed:0,spine:'cyan',
+const S={f:0,view:'fold',shape:'book',thick:30,spread:0,dseed:0,spine:'cyan',hues:40,mode:'cover',sel:-1,plate:'v',
   cover:'cyan',outline:'ink',bg:'ink',osize:455,lw:2,sticker:false,tilt:0,twist:0,grow:0,gap:18,soft:75,word:'',note:'',comp:'fold',seed:7};
 let W=1080,H=1080,strokes=[],obj=null,pic=null,logo=null;
-const COL={};for(const k of['cyan','ink','white'])COL[k]=T(k);
-
-/* ---------- случайность: одна и та же для одного зерна ---------- */
+const COL={};for(const k of['cyan','ink','white','orange','pink','violet'])COL[k]=T(k);
 const rnd=(a,b,c)=>{let h=(S.seed*374761393+a*668265263+b*2147483647+c*1274126177)|0;h=Math.imul(h^h>>>13,1274126177);h^=h>>>16;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
-
-/* ---------- формы: контуры в единицах, где большая сторона = 1 ---------- */
 function rrect(w,h,r){const p=[],q=(cx,cy,a)=>{for(let i=0;i<=8;i++){const t=a+i/8*Math.PI/2;p.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}};
   q(w/2-r,h/2-r,0);q(-w/2+r,h/2-r,Math.PI/2);q(-w/2+r,-h/2+r,Math.PI);q(w/2-r,-h/2+r,Math.PI*1.5);return p}
-// нормали по короткому куску контура: у фото боковые стороны не рябят
 function softN({p,n}){const N=p.length,len=p.map((a,i)=>Math.hypot(p[(i+1)%N][0]-a[0],p[(i+1)%N][1]-a[1]));
   return n.map((v,i)=>{let x=v[0]*len[i],y=v[1]*len[i];for(const d of[1,-1])for(let r=len[i]/2,j=i,c=0;c<N/4;c++){j=(j+d+N)%N;if((r+=len[j])>.07)break;x+=n[j][0]*len[j];y+=n[j][1]*len[j]}const l=Math.hypot(x,y)||1;return[x/l,y/l]})}
 const SHAPES={book:['Книга',()=>[[-.36,-.5],[.36,-.5],[.36,.5],[-.36,.5]]]};
 const area=p=>{let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
-function finish(contours,img){ // нормали, признак корешка, рамка
+function finish(contours,img){
   let x0=9,x1=-9,y0=9,y1=-9;for(const c of contours)for(const[x,y]of c){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const cs=contours.map(p=>({p,n:p.map((a,i)=>{const b=p[(i+1)%p.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dy/l,-dx/l]})}));for(const c of cs)c.s=softN(c);
   return{cs,img,box:[x0,y0,x1-x0,y1-y0]}}
-const BOOK=[.77,1,.031]; // книга в окнах: ширина, высота, скругление
-function builtin(k){return finish([k==='book'&&S.view==='fold'?rrect(...BOOK):SHAPES[k][1]()],null)}
-
-/* ---------- контур из маски (marching squares с интерполяцией) ---------- */
+const BOOK=[.77,1,.031];
+const books=new Map(),ruler=document.createElement('canvas').getContext('2d');let words=null;
+function book(w,h){const fold=S.view==='fold',key=[fold,w.toFixed(3),h.toFixed(3)].join();
+  if(!books.has(key))books.set(key,finish([fold?rrect(w,h,BOOK[2]):[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]]],null));return books.get(key)}
+function builtin(s){words=null;if(S.mode==='card'){words=typeset(S.plate==='h',s);return book(words.w,words.h)}
+  if(pic){const q=Math.min(3,Math.max(1/3,pic.width/pic.height));return book(Math.min(1,q),Math.min(1,1/q))}return book(S.view==='fold'?BOOK[0]:.72,1)}
+function typeset(wide,s){const U=1000,m=.08,g=ruler,title=S.word.trim().toUpperCase(),note=S.note.trim(),foot=note||logo?.095:0,fh=foot?foot*1.25+(title?m*.6:0):0,X=s&&at(s,total(s));
+  const key=[title,note,!!logo,wide].join('|'),room=(v,side)=>Math.max(.8,Math.min(2.4,X?Math.min(v,side-v)*1.92/X.k:2.4)),lim=s&&s.room&&s.room.key===key?s.room:{key,w:Math.min(wide?1.9:1.3,room(X&&X.x,W)),h:room(X&&X.y,H)},maxW=lim.w,top=lim.h,good=c=>wide?c.w>=c.h*1.3:c.h>=c.w*1.15;
+  if(s&&s.hand)s.room=lim;
+  g.font='500 '+foot*.62*U+'px '+T('f-text');const under=Math.min(maxW,(note?g.measureText(note).width/U/1.7:0)+(logo?Math.min(.3,foot*1.25*logo.width/logo.height)+m*.5:0)+m*2);
+  if(!title)return{w:Math.max(under,wide?.9:.6),h:wide?.45:.75,fs:.1,ls:[],m,foot};
+  for(let fs=.18;;fs*=.95){g.font='700 '+fs*U+'px '+T('f-head');const size=ls=>({w:Math.max(under,Math.max(...ls.map(l=>g.measureText(l).width))/U+m*2),h:(ls.length*1.16-.17)*fs+m*2+fh,fs,ls,m,foot});
+    const all=[],most=(maxW-m*2)*U,least=Math.min(most,Math.max(...title.split(/\s+/).map(q=>g.measureText(q).width))+1);for(let i=0;i<=40;i++)all.push(size(wrap(g,title,least+(most-least)*i/40)));
+    const free=wide?size(wrap(g,title,9e9)):all[0],ok=all.filter(c=>c.w<=maxW+.001&&c.h<=top),fit=ok.filter(good);
+    if(fs<.03)return ok[0]||all[40];if(!ok.length)continue;
+    if(fit.length)return wide?fit.find(c=>c.w>=c.h*1.9)||fit[0]:fit[fit.length-1];
+    if(!good(free))return wide?ok[ok.length-1]:ok[0]}}
+const isOwn=()=>S.mode!=='card'&&S.shape==='own',reshape=()=>{if(!isOwn())obj=builtin()};
+const TIP=['mode','shape','cover','plate','word','note'];
+function grab(){const c=S.mode==='card';return{mode:S.mode,shape:c?'book':S.shape,cover:c?S.spine:S.cover,plate:S.plate,word:S.word,note:S.note,pic,logo,photo,obj:isOwn()?obj:null,words:null}}
+function using(t,fn,z=1){const was=TIP.map(k=>S[k]),g=[pic,logo,obj,words],px=[S.thick,S.gap,S.lw];S.thick*=z;S.gap*=z;S.lw*=Math.min(1,Math.max(.4,z));for(const k of TIP)S[k]=t[k];if(t.cover!=='own')S.cover=S.spine;({pic,logo,obj,words}=t);try{fn()}finally{TIP.forEach((k,i)=>S[k]=was[i]);[S.thick,S.gap,S.lw]=px;[pic,logo,obj,words]=g}}
+function settle(){const a=strokes[S.sel];if(a)a.t=grab();
+  for(const s of strokes){s.t=s.t||grab();using(s.t,()=>{if(S.shape!=='own')obj=builtin(s);s.t.obj=obj;s.t.words=words})}
+  if(a){obj=a.t.obj;words=a.t.words}else reshape()}
+function select(i){settle();const t=strokes[i].t;S.sel=i;S.mode=t.mode;
+  if(t.mode==='card'){S.plate=t.plate;S.word=t.word;S.note=t.note;logo=t.logo}else{S.shape=t.shape;S.cover=t.cover;pic=t.pic;if(t.shape==='own'){mine=t.obj;photo=t.photo}}
+  obj=t.obj;words=t.words;glow(i)}
+const bare=t=>t.mode==='card'?!(t.word.trim()||t.note.trim()||t.logo):!t.pic&&t.shape!=='own';
+const nudge=()=>{if(S.sel<0&&strokes.length)say(S.mode==='card'?'Проведите ещё одну линию: на конце будет эта карточка':'Проведите ещё одну линию: на конце будет эта книга')};
+function hit([x,y]){for(let i=strokes.length-1;i>=0;i--){const s=strokes[i],X=at(s,total(s)),b=s.t&&s.t.obj&&s.t.obj.box;if(!b)continue;const dx=(x-X.x)/X.k,dy=(y-X.y)/X.k,c=Math.cos(X.a),n=Math.sin(X.a),u=dx*c+dy*n,v=dy*c-dx*n;if(u>=b[0]&&u<=b[0]+b[2]&&v>=b[1]&&v<=b[1]+b[3])return i}return-1}
+let lit1=-1,litT,hot=-1,drag=null;function glow(i){lit1=strokes.length>1?i:-1;clearTimeout(litT);litT=setTimeout(()=>{lit1=-1;if(!cur)show()},1500)}
+const pxl=()=>W/view.clientWidth||1,framed=()=>drag?drag.i:hot>=0?hot:lit1,movable=i=>!!strokes[i]&&!!strokes[i].t&&!!strokes[i].t.obj&&!(S.comp&&bare(strokes[i].t));
+const corners=s=>{const X=at(s,total(s)),[x,y,w,h]=s.t.obj.box;return[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(q=>put(X,q))};
+function grip(q){const R=18*pxl(),top=hit(q),f=framed();for(const i of new Set([f,...strokes.keys()].reverse()))if(movable(i)&&(i===f||i>=top)){const c=corners(strokes[i]).findIndex(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<R);if(c>=0)return{i,c}}return null}
+function ringTip(g){const i=framed(),s=strokes[i];if(!movable(i))return;const X=at(s,total(s)),z=pxl();g.save();g.lineJoin='round';for(const[c,w]of[[COL.ink,5],[COL.white,2]]){g.strokeStyle=c;g.lineWidth=w*z;g.beginPath();for(const{p}of s.t.obj.cs){line(g,p.map(q=>put(X,q)));g.closePath()}g.stroke()}
+  for(const[x,y]of corners(s)){g.beginPath();g.arc(x,y,7*z,0,7);g.fillStyle=COL.white;g.fill();g.strokeStyle=COL.ink;g.lineWidth=2*z;g.stroke()}g.restore()}
+function hover(q){const g=q&&grip(q),i=g?g.i:q?hit(q):-1,h=movable(i)?i:-1;view.style.cursor=g?(g.c%2?'nesw-resize':'nwse-resize'):h>=0?'grab':'';if(h!==hot){hot=h;show()}}
+function take(w){settle();commit();select(w.h);S.comp=null;const s=strokes[w.h],X=at(s,total(s));s.hand=true;hot=w.h;drag={s,i:w.h,c:w.c,at:w.at,p:s.p,o:s.o||0,z:s.z||1,X,cs:corners(s)};if(w.c<0)view.style.cursor='grabbing';$('status').classList.add('off');sync()}
+function pull(d,x,y){const dx=Math.min(W,Math.max(0,x))-d.X.x,dy=Math.min(H,Math.max(0,y))-d.X.y,T=d.p[d.p.length-1][2]-d.o;let l=0,was;
+  d.s.p=d.p.map(([a,b,t],i)=>{const u=T>1?Math.min(1,Math.max(0,(t-d.o)/T)):1,k=u*u*(3-2*u),n=[a+dx*k,b+dy*k];if(was)l+=Math.hypot(n[0]-was[0],n[1]-was[1]);was=n;return[...n,l]});if(d.o)d.s.o=d.s.p[1][2]}
+function dragTo([x,y]){const d=drag;if(d.c<0)pull(d,d.X.x+x-d.at[0],d.X.y+y-d.at[1]);
+  else{const A=d.cs[(d.c+2)%4],B=d.cs[d.c],vx=B[0]-A[0],vy=B[1]-A[1],f=Math.min(2.5*Math.max(W,H)/d.X.k,Math.max(60/d.X.k,((x-d.at[0]+vx)*vx+(y-d.at[1]+vy)*vy)/(vx*vx+vy*vy)));
+    d.s.z=d.z*f;pull(d,A[0]+(d.X.x-A[0])*f,A[1]+(d.X.y-A[1])*f)}redraw()}
+const setPic=c=>{pic=c;reshape()};
 function trace(al,w,h){
   const at=(x,y)=>x<0||y<0||x>=w||y>=h?0:al[y*w+x], L=.5, next=new Map();
   const P=(e,x,y)=>{let a,b;if(e==='T'||e==='B'){const yy=e==='T'?y:y+1;a=at(x,yy);b=at(x+1,yy);return[x+(L-a)/(b-a),yy,'h'+(yy+1)*(w+3)+'_'+x]}
@@ -211,7 +248,6 @@ function rdp(p,e){const keep=new Uint8Array(p.length),m=p.length>>1,st=[[0,m],[m
   while(st.length){const[a,b]=st.pop();let d=0,k=-1;const A=g(a),B=g(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;
     for(let i=a+1;i<b;i++){const q=Math.abs((p[i][0]-A[0])*dy-(p[i][1]-A[1])*dx)/l;if(q>d){d=q;k=i}}if(d>e){keep[k]=1;st.push([a,k],[k,b])}}
   return p.filter((_,i)=>keep[i])}
-/* маска + картинка -> объект */
 function fromMask(al,w,h,img,soft){
   let cs=trace(al,w,h);if(!cs.length)return null;
   const big=Math.max(...cs.map(c=>Math.abs(area(c))));if(big<w*h*.002)return null;
@@ -220,10 +256,8 @@ function fromMask(al,w,h,img,soft){
   const k=1/Math.max(x1-x0,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2;
   const o=finish(cs.map(c=>c.map(([x,y])=>[(x-cx)*k,(y-cy)*k])),img);
   o.place=[-cx*k,-cy*k,w*k,h*k];return o}
-
-/* ---------- загрузка файла ---------- */
-let photo=null; // {c:canvas, al:Float32Array, w,h} для правки выреза
-let quiet;const say=(t,bad)=>{const e=$('status');e.textContent=t;e.className=bad?'bad':'';clearTimeout(quiet);if(!t.endsWith('…'))quiet=setTimeout(()=>e.classList.add('off'),bad?9000:5000)}; // пока идёт работа, подсказка висит
+let photo=null;
+let quiet;const say=(t,bad)=>{const e=$('status');e.textContent=t;e.className=bad?'bad':'';clearTimeout(quiet);if(!t.endsWith('…'))quiet=setTimeout(()=>e.classList.add('off'),bad?9000:5000)};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const opened=(im,u)=>new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
 const tick=()=>new Promise(r=>setTimeout(r,40));
@@ -246,7 +280,7 @@ async function takeImage(im,svg){
     if(!o){photo.al=new Float32Array(w*h);say('Объект не нашёлся. Нажмите «Вырез» и закрасьте его кистью.',1);$('fix').hidden=false;return}
     setObj(o,'Объект вырезан. Если край неточный, нажмите «Вырез».')}
   catch(e){console.error(e);say(location.protocol==='file:'?'Вырезание работает только по ссылке, а не из файла на диске.':'Не получилось вырезать объект. Попробуйте другое фото.',1)}}
-function setObj(o,t){tuned=false;obj=mine=o;S.shape='own';S.cover='own';S.word='';say(t);sync();redraw()}
+function setObj(o,t){tuned=false;const ph=photo;if(S.mode!=='cover')setMode('cover');photo=ph;obj=mine=o;S.shape='own';S.cover='own';say(t);sync();redraw()}
 let sess=null;
 async function cutout(c,d,w,h){
   if(!sess){ort.env.wasm.wasmPaths=new URL('lib/',location.href).href;ort.env.wasm.numThreads=1;sess=await ort.InferenceSession.create(new URL('lib/u2netp.onnx',location.href).href)}
@@ -255,67 +289,49 @@ async function cutout(c,d,w,h){
   for(let i=0;i<n*n;i++)for(let j=0;j<3;j++)t[j*n*n+i]=(p[i*4+j]/255-M[j])/D[j];
   const r=await sess.run({[sess.inputNames[0]]:new ort.Tensor('float32',t,[1,3,n,n])}),o=r[sess.outputNames[0]].data;
   let lo=9,hi=-9;for(const v of o){if(v<lo)lo=v;if(v>hi)hi=v}
-  // растянуть маску до размера фото
   const m=new Float32Array(w*h);for(let y=0;y<h;y++){const v=Math.min(n-1.001,Math.max(0,(y+.5)/h*n-.5)),y0=v|0,fy=v-y0;for(let q=0;q<w;q++){const u=Math.min(n-1.001,Math.max(0,(q+.5)/w*n-.5)),x0=u|0,fx=u-x0,i=y0*n+x0;
     m[y*w+q]=((o[i]*(1-fx)+o[i+1]*fx)*(1-fy)+(o[i+n]*(1-fx)+o[i+n+1]*fx)*fy-lo)/(hi-lo||1)}}
   return guided(d,m,w,h,Math.max(4,Math.round(Math.max(w,h)/110)),2e-4)}
-/* прижать край маски к краю предмета на фото (guided filter) */
 function guided(d,p,w,h,r,eps){const N=w*h,I=new Float32Array(N);for(let i=0;i<N;i++)I[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
   const box=a=>{const o=new Float32Array(N),t=new Float32Array(N);for(let y=0;y<h;y++){let s=0,n=0;for(let x=-r;x<w;x++){if(x+r<w){s+=a[y*w+x+r];n++}if(x-r-1>=0){s-=a[y*w+x-r-1];n--}if(x>=0)t[y*w+x]=s/n}}
     for(let x=0;x<w;x++){let s=0,n=0;for(let y=-r;y<h;y++){if(y+r<h){s+=t[(y+r)*w+x];n++}if(y-r-1>=0){s-=t[(y-r-1)*w+x];n--}if(y>=0)o[y*w+x]=s/n}}return o};
   const mul=(a,b)=>a.map((v,i)=>v*b[i]),mI=box(I),mp=box(p),cI=box(mul(I,I)),cp=box(mul(I,p)),a=new Float32Array(N),b=new Float32Array(N);
   for(let i=0;i<N;i++){a[i]=(cp[i]-mI[i]*mp[i])/(cI[i]-mI[i]*mI[i]+eps);b[i]=mp[i]-a[i]*mI[i]}
   const A=box(a),B=box(b);return A.map((v,i)=>Math.min(1,Math.max(0,v*I[i]+B[i])))}
-
-/* ---------- линия ---------- */
 const view=$('view'),vx=view.getContext('2d'),base=document.createElement('canvas'),bx=base.getContext('2d');
 function newStroke(x,y){return{p:[[x,y,0]],id:strokes.length+1}}
 function addPt(s,x,y){const l=s.p[s.p.length-1],d=Math.hypot(x-l[0],y-l[1]);if(d>=2)s.p.push([x,y,l[2]+d])}
 const total=s=>s.p[s.p.length-1][2];
-function at(s,d){const p=s.p;let lo=0,hi=p.length-1;if(!hi)return{x:p[0][0],y:p[0][1],a:turn(0,s),k:S.osize};
+function at(s,d){const p=s.p;let lo=0,hi=p.length-1;if(!hi)return{x:p[0][0],y:p[0][1],a:turn(0,s),k:S.osize*(s.z||1)};
   while(lo<hi-1){const m=lo+hi>>1;p[m][2]<=d?lo=m:hi=m}const a=p[lo],b=p[hi],t=b[2]>a[2]?Math.max(0,Math.min(1,(d-a[2])/(b[2]-a[2]))):0;
-  return{x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,a:turn(d,s),k:S.osize*scale(d)}}
+  return{x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,a:turn(d,s),k:S.osize*(s.z||1)*scale(d-(s.o||0))}}
 const scale=d=>Math.min(4,Math.max(.15,1+S.grow/100*d/900));
-const turn=(d,s)=>(S.tilt+S.twist*d/600)*Math.PI/180+(s.fan?s.fan*(d/Math.max(1,total(s))-1):0);
-
-/* ---------- книга номер i ---------- */
-// «Рандом» разбрасывает глубину и размер сразу: 0 все одинаковые, 100 глубина от четверти до трёх с половиной, размер примерно от 0,6 до 1,7
-const DEEP=100; // предел глубины любой книги, и с «Рандомом» тоже
-function layerAt(s,i){const v=S.spread/100,q=n=>rnd(s.id+S.dseed,i,n)*2-1,key=S.spine;
-  return{t:Math.min(DEEP,Math.max(3,S.thick*Math.exp(q(1)*v*1.25))),z:Math.exp(q(3)*v*.5),key,c:COL[key]}}
-
-/* ---------- слой по форме объекта ---------- */
+const turn=(d,s)=>(S.tilt+S.twist*(d-(s.o||0))/600)*Math.PI/180+(s.fan?s.fan*(d/Math.max(1,total(s))-1):0);
+const DEEP=100;
+const lit=(s,c)=>(c*.618034+rnd(s.id,0,13))%1<S.hues/100;
+const hue=(s,i)=>{const c=i/4|0,two=rnd(s.id,c,12)<.35,a=1+(rnd(s.id,c,11)*(two?1.99:2.99)|0),k=i%4;if(!lit(s,c)||!(k===a||two&&k===a+1))return S.spine;let n=rnd(s.id,0,14)*3|0;for(let j=0;j<c;j++)if(lit(s,j))n++;return ACC[n%3]};
+function layerAt(s,i){const v=S.spread/100,q=n=>rnd(s.id+S.dseed,i,n)*2-1;
+  return{t:Math.min(DEEP,Math.max(3,S.thick*Math.exp(q(1)*v*1.25))),z:Math.exp(q(3)*v*.5)}}
 const put=(st,q)=>{const c=Math.cos(st.a)*st.k,s=Math.sin(st.a)*st.k,y=q[1];return[st.x+q[0]*c-y*s,st.y+q[0]*s+y*c]};
 const line=(g,p)=>{g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1])};
-/* книга это обложка и ровный торец, плоским тоном */
 const mixInk=k=>{const c=[COL[k],COL.ink].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));return'rgb('+c[0].map((v,i)=>Math.round(v+(c[1][i]-v)*.3))+')'},FOLD={};for(const k in COL)FOLD[k]=mixInk(k);
-// линия тоньше там, где книги почти совпадают краем: иначе на пологих местах линии слипаются в пятно
 function pen(g,X,P,dx,dy,z=1){if(!S.lw)return;g.strokeStyle=COL[S.outline];g.lineJoin=g.lineCap='round';
   for(const{p}of obj.cs){const a=p.map(q=>put(X,q)),b=P&&p.map(q=>put(P,q)),N=a.length;let was=0;
     for(let i=0;i<N;i++){const j=(i+1)%N,ex=a[j][0]-a[i][0],ey=a[j][1]-a[i][1],l=Math.hypot(ex,ey)||1,gap=b?Math.abs((a[i][0]+a[j][0]-b[i][0]-b[j][0])/2*ey-(a[i][1]+a[j][1]-b[i][1]-b[j][1])/2*ex)/l:99,w=Math.max(.05,Math.round(Math.min(S.lw,gap*.3)*20)/20);
       if(w!==was){if(was)g.stroke();g.beginPath();g.lineWidth=(was=w)*z;g.moveTo(a[i][0]+dx,a[i][1]+dy)}g.lineTo(a[j][0]+dx,a[j][1]+dy)}
     g.stroke()}}
-// контур торца рисуем вдвое толще и до заливки: внутренняя половина закрывается, снаружи остаётся ровно та же толщина, что у обложки
 function slab(g,X,t,key,lw,P,D){const[vx,vy]=D||[-t,t],cs=obj.cs.map(({p})=>p.map(q=>put(X,q)));
   if(lw){pen(g,X,P,vx,vy,2);g.lineWidth=lw*2;g.beginPath();for(const c of cs)for(const q of c){g.moveTo(q[0],q[1]);g.lineTo(q[0]+vx,q[1]+vy)}g.stroke()}
   g.fillStyle=FOLD[key];g.beginPath();for(const c of cs){line(g,c.map(q=>[q[0]+vx,q[1]+vy]));g.closePath()}g.fill('evenodd');
-  g.beginPath();for(const c of cs)for(let i=0;i<c.length;i++){let a=c[i],b=c[(i+1)%c.length];if((b[0]-a[0])*vy-(b[1]-a[1])*vx<0)[a,b]=[b,a];g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0]+vx,b[1]+vy);g.lineTo(a[0]+vx,a[1]+vy);g.closePath()}g.fill()} // торец одним контуром: ровный и в PNG 4×
-/* ---------- содержимое обложки: фото, заголовок, подпись, логотип ---------- */
+  g.beginPath();for(const c of cs)for(let i=0;i<c.length;i++){let a=c[i],b=c[(i+1)%c.length];if((b[0]-a[0])*vy-(b[1]-a[1])*vx<0)[a,b]=[b,a];g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0]+vx,b[1]+vy);g.lineTo(a[0]+vx,a[1]+vy);g.closePath()}g.fill()}
 function wrap(g,text,max){const out=[];for(const row of text.split('\n')){let l='';for(const w of row.split(/\s+/).filter(Boolean)){const q=l?l+' '+w:w;if(l&&g.measureText(q).width>max){out.push(l);l=w}else l=q}if(l)out.push(l)}return out}
-function cover(g,B){const U=1000,[bx0,by0,bw,bh]=obj.box.map(v=>v*U),tight=S.shape==='own',m=tight?Math.min(bw,bh)*.24:Math.min(bw,bh)*.085,ink=S.cover==='ink'?COL.cyan:COL.ink;
-  let x=bx0+m,y=by0+m,w=bw-m*2,h=bh-m*2;const title=S.word.trim().toUpperCase(),note=S.note.trim(),wide=bw>bh*1.15,own=S.shape==='own';
+function cover(g,B){const U=1000,[bx,by,bw,bh]=obj.box.map(v=>v*U),card=S.mode==='card';if(!card&&(!pic||S.shape==='own'))return;
   g.save();g.translate(B.x,B.y);g.rotate(B.a);g.scale(B.k/U,B.k/U);g.textBaseline='alphabetic';
-  if(pic&&!own){const free=!title&&!note&&!logo,[px,py,pw,ph]=free||tight?[bx0,by0,bw,bh]:wide?[bx0+bw*.54,by0,bw*.46,bh]:[bx0,by0,bw,bh*.5],k=Math.max(pw/pic.width,ph/pic.height);
-    g.save();g.beginPath();for(const{p}of obj.cs){line(g,p.map(q=>[q[0]*U,q[1]*U]));g.closePath()}g.clip('evenodd');g.beginPath();g.rect(px,py,pw,ph);g.clip();g.imageSmoothingQuality='high';g.drawImage(pic,px+(pw-pic.width*k)/2,py+(ph-pic.height*k)*(pic.height>pic.width?0:.4),pic.width*k,pic.height*k);g.restore();
-    if(S.lw&&!free&&!tight){g.strokeStyle=COL[S.outline];g.lineWidth=S.lw*U/B.k;g.beginPath();if(wide){g.moveTo(px,by0);g.lineTo(px,by0+bh)}else{g.moveTo(bx0,py+ph);g.lineTo(bx0+bw,py+ph)}g.stroke()}
-    if(!free&&!tight){if(wide)w=bw*.54-m*2;else{y=by0+bh*.5+m*.8;h=bh*.5-m*1.8}}}
-  const face=T('f-head'),text=T('f-text'),foot=Math.min(bw,bh)*.085,hasFoot=note||logo,fh=hasFoot?foot*1.25:0;
-  if(hasFoot){const base=y+h;let lw=0;
-    if(logo){const k=Math.min(foot*1.25/logo.height,w*(note?.4:.6)/logo.width);lw=logo.width*k;g.drawImage(logo,x+w-lw,base-logo.height*k,lw,logo.height*k);lw+=m*.5}
-    if(note){let fs=foot*.62,ls;for(;;fs*=.94){g.font='500 '+fs+'px '+text;ls=wrap(g,note,w-lw);if(fs<foot*.3||ls.length<=2&&ls.every(l=>g.measureText(l).width<=w-lw))break}g.fillStyle=ink;ls.slice(0,2).forEach((l,i,a)=>g.fillText(l,x,base-fs*.15-(a.length-1-i)*fs*1.2))}}
-  if(title){const H0=h-fh-(hasFoot?m*.6:0);let fs=Math.min(H0,Math.min(bw,bh)*.42),ls;for(;fs>8;fs*=.96){g.font='700 '+fs+'px '+face;ls=wrap(g,title,w);if(ls.length*fs*1.16<=H0+fs*.1&&ls.every(l=>g.measureText(l).width<=w))break}
-    g.fillStyle=ink;const th=ls.length*fs*1.16,ty=tight?y+(H0-th)/2:y;ls.forEach((l,i)=>g.fillText(l,x-fs*.03,ty+fs*.9+i*fs*1.16))}
-  g.restore()}
+  if(!card){const k=Math.max(bw/pic.width,bh/pic.height);g.beginPath();for(const{p}of obj.cs){line(g,p.map(q=>[q[0]*U,q[1]*U]));g.closePath()}g.clip('evenodd');g.imageSmoothingQuality='high';g.drawImage(pic,bx+(bw-pic.width*k)/2,by+(bh-pic.height*k)/2,pic.width*k,pic.height*k);return g.restore()}
+  const m=words.m*U,x=bx+m,y=by+m,w=bw-m*2,base=by+bh-m,foot=words.foot*U,fs=words.fs*U,note=S.note.trim();let lw=0;g.fillStyle=COL.ink;
+  if(logo){const k=Math.min(foot*1.25/logo.height,w*(note?.4:.6)/logo.width);lw=logo.width*k;g.drawImage(logo,x+w-lw,base-logo.height*k,lw,logo.height*k);lw+=m*.5}
+  if(note){let z=foot*.62,ls;for(;;z*=.94){g.font='500 '+z+'px '+T('f-text');ls=wrap(g,note,w-lw);if(z<foot*.3||ls.length<=2&&ls.every(l=>g.measureText(l).width<=w-lw))break}ls.slice(0,2).forEach((l,i,a)=>g.fillText(l,x,base-z*.15-(a.length-1-i)*z*1.2))}
+  g.font='700 '+fs+'px '+T('f-head');words.ls.forEach((l,i)=>g.fillText(l,x-fs*.03,y+fs*(.9+i*1.16)));g.restore()}
 function face(g,B,c,word,solo,flat){
   g.beginPath();for(const{p}of obj.cs){line(g,p.map(q=>put(B,q)));g.closePath()}
   const own=!flat&&obj.img&&S.cover==='own';
@@ -324,51 +340,53 @@ function face(g,B,c,word,solo,flat){
   else{g.save();g.clip('evenodd');g.translate(B.x,B.y);g.rotate(B.a);g.scale(B.k,B.k);const q=obj.place;g.imageSmoothingQuality='high';g.drawImage(obj.img,q[0],q[1],q[2],q[3]);g.restore()}
   if(solo&&word)cover(g,B);
   if(S.lw&&!(own&&S.sticker&&solo)){g.strokeStyle=COL[S.outline];g.lineWidth=S.lw;g.lineJoin=S.shape==='own'?'round':'miter';g.beginPath();for(const{p}of obj.cs){line(g,p.map(q=>put(B,q)));g.closePath()}g.stroke()}}
-
-/* ---------- книги вдоль линии ---------- */
-// «Глубина» это торец каждой книги, «Шаг» это видимая полоска обложки между торцами; торец тянется к предыдущей книге, поэтому виден при любом направлении линии
 const sized=(X,z)=>({...X,k:X.k*z});
-const side=b=>b.t*(S.view==='box'?.7:.4); // видимый торец книги вдоль линии
+const side=b=>b.t*(S.view==='box'?.7:.4);
 function lay(g,s,q,end){if(end<12)return;const pitch=b=>Math.max(3,side(b)+S.gap);
-  for(;q.i<9000;){const b=layerAt(s,q.i),d=q.i?q.d+pitch(b):0;if(d>=end)return;const X=sized(at(s,d),b.z),P=q.i?sized(at(s,q.d),layerAt(s,q.i-1).z):null,lw=S.lw,N=P||at(s,12),z=(P?1:-1)*side(b)/(Math.hypot(N.x-X.x,N.y-X.y)||1),D=[(N.x-X.x)*z,(N.y-X.y)*z];slab(g,X,b.t*.2,b.key,lw,P,D);pen(g,X,P,0,0,2);S.lw=0;face(g,X,b.c,'',false,true);S.lw=lw;q.d=d;q.i++}}
-// торец передней книги ложится на саму линию и доходит до последней книги хвоста: просвет перед ним такой же, как между остальными
-// торец растёт, пока за ним не поместится ещё одна книга; при большом «Шаге» лишнее делится между торцом и просветом
+  for(;q.i<9000;){const b=layerAt(s,q.i),d=q.i?q.d+pitch(b):0;if(d>=end)return;const key=hue(s,q.i),X=sized(at(s,d),b.z),P=q.i?sized(at(s,q.d),layerAt(s,q.i-1).z):null,lw=S.lw,N=P||at(s,12),z=(P?1:-1)*side(b)/(Math.hypot(N.x-X.x,N.y-X.y)||1),D=[(N.x-X.x)*z,(N.y-X.y)*z];slab(g,X,b.t*.2,key,lw,P,D);pen(g,X,P,0,0,2);S.lw=0;face(g,X,COL[key],'',false,true);S.lw=lw;q.d=d;q.i++}}
 function back(s,X,t){const a=side({t}),free=total(s)-s.d-S.gap,p=at(s,Math.max(0,total(s)-(s.i?Math.min(free,a*2+Math.min(S.gap,Math.max(a*1.5,24))):t*Math.SQRT2))),x=p.x-X.x,y=p.y-X.y;return Math.hypot(x,y)<4?null:[x,y]}
 const tail=s=>total(s)-side({t:S.thick})-S.gap;
-function tip(g,s,mute){const X=at(s,total(s)),key=COL[S.cover]?S.cover:S.spine;
-  const lw=S.lw,D=back(s,X,S.thick);slab(g,X,S.thick,key,S.lw,undefined,D);pen(g,X,null,0,0,2);if(!S.sticker)S.lw=0;face(g,X,COL[S.cover]||COL.white,!mute,true);S.lw=lw}
-function paint(g){strokes.forEach((s,i)=>{s.i=0;s.d=0;lay(g,s,s,tail(s));tip(g,s,!!cur||i<strokes.length-1)})}
-const fillBg=g=>{g.clearRect(0,0,W,H);if(S.bg!=='none'){g.fillStyle=COL[S.bg];g.fillRect(0,0,W,H)}};
+function tip(g,s){const X=at(s,total(s)),key=COL[S.cover]?S.cover:S.spine;
+  const lw=S.lw,D=back(s,X,S.thick);slab(g,X,S.thick,key,S.lw,undefined,D);pen(g,X,null,0,0,2);if(!S.sticker)S.lw=0;face(g,X,COL[S.cover]||COL.white,true,true);S.lw=lw}
+function paint(g){for(const s of strokes)using(s.t,()=>{s.i=0;s.d=0;lay(g,s,s,tail(s));tip(g,s)},s.z)}
+const fillBg=g=>{g.clearRect(0,0,W,H);if(S.bg==='photo')photoBg(g,W,H);else if(S.bg!=='none'){g.fillStyle=COL[S.bg];g.fillRect(0,0,W,H)}};
+function photoBg(g,w,h){const k=Math.max(w/bgPic.width,h/bgPic.height);g.imageSmoothingQuality='high';g.drawImage(bgPic,(w-bgPic.width*k)/2,(h-bgPic.height*k)/2,bgPic.width*k,bgPic.height*k)}
 let queued=false;
 function redraw(){if(!queued){queued=true;requestAnimationFrame(redrawNow)}}
-let late=false; // настройку сменили во время рисования: перерисуем, когда линия закончится
-function redrawNow(){queued=false;if(cur){late=true;return}fillBg(bx);paint(bx);show();pairs()}
-function show(){vx.clearRect(0,0,W,H);vx.drawImage(base,0,0);$('clear').disabled=$('save').disabled=!strokes.length;keep();$('hint').hidden=!!(strokes.length||cur);$('hint').className=S.bg==='ink'?'':'dark'}
-
-/* ---------- мышка: верёвка гасит дрожь, двойная пружина сглаживает, после отпускания объект доезжает ---------- */
+let late=false;
+function redrawNow(){queued=false;if(cur){late=true;return}settle();fillBg(bx);paint(bx);show();pairs()}
+function show(){vx.clearRect(0,0,W,H);vx.drawImage(base,0,0);ringTip(vx);$('clear').disabled=$('save').disabled=!strokes.length;keep();$('hint').hidden=!!(strokes.length||cur);$('hint').className=S.bg==='ink'||S.bg==='photo'?'':'dark'}
 let cur=null,ptr,aim,p1,p2,held=false,last=0;
 const xy=e=>{const r=view.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
-view.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();if(cur)finishStroke();commit();if(S.comp){S.comp=null;strokes=[];sync()}
-  fillBg(bx);cur=true;paint(bx);cur=null;queued=false;try{view.setPointerCapture(e.pointerId)}catch(_){}
-  ptr=xy(e);aim=ptr.slice();p1=ptr.slice();p2=ptr.slice();cur=newStroke(...ptr);cur.i=0;cur.d=0;held=true;last=performance.now();$('hint').hidden=true;$('status').classList.add('off');requestAnimationFrame(follow)});
-view.addEventListener('pointermove',e=>{if(held)ptr=xy(e)});
-const up=()=>{held=false};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+const pad=$('stage'),LEAD=()=>Math.hypot(W,H)*1.2+S.osize;let wait=null;
+function edge(x,y){const e=[[x,-1,0],[W-x,1,0],[y,0,-1],[H-y,0,1]].sort((a,b)=>a[0]-b[0])[0];return e[0]<Math.max(Math.min(W,H)*.05,S.osize*.25)?{x,y,nx:e[1],ny:e[2],len:LEAD()}:null}
+function leadIn(s){const q=s.lead;if(!q)return false;const o=s.o||0,len=total(s)-o,D=S.osize*.35;if(len<12)return false;
+  const b=at(s,o+Math.min(len,D));let dx=q.x-b.x,dy=q.y-b.y;const k=dx*q.nx+dy*q.ny;if(k<0){dx-=k*q.nx;dy-=k*q.ny}let l=Math.hypot(dx,dy);if(l<1){dx=q.nx;dy=q.ny;l=1}
+  if(!o){for(const a of s.p)a[2]+=q.len;s.p.unshift([0,0,0]);s.o=q.len}s.p[0]=[q.x+dx/l*q.len,q.y+dy/l*q.len,0];if(len>=D)s.lead=null;return true}
+pad.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(_){}
+  if(cur)finishStroke();const q=xy(e),on=e.target===view,g=on?grip(q):null,h=g?g.i:on?hit(q):-1;
+  if(movable(h)){wait={at:q,x:e.clientX,y:e.clientY,h,c:g?g.c:-1};hot=h;show()}else if(on)begin(q);else{hot=-1;show();wait={at:q,x:e.clientX,y:e.clientY,h:-1}}});
+function begin(from){if(cur)finishStroke();settle();commit();lit1=hot=-1;if(S.comp){S.comp=null;if(S.sel>=0){strokes=[];S.sel=-1}sync()}
+  fillBg(bx);cur=true;paint(bx);cur=null;queued=false;
+  ptr=from;aim=ptr.slice();p1=ptr.slice();p2=ptr.slice();cur=newStroke(...ptr);cur.t=grab();using(cur.t,()=>{if(S.shape!=='own')obj=builtin();cur.t.obj=obj;cur.t.words=words});cur.lead=edge(...ptr);cur.i=0;cur.d=0;held=true;last=performance.now();$('hint').hidden=true;$('status').classList.add('off');requestAnimationFrame(follow)}
+pad.addEventListener('pointermove',e=>{if(wait&&Math.hypot(e.clientX-wait.x,e.clientY-wait.y)>(wait.h<0?6:3)){if(wait.h<0)begin(wait.at);else take(wait);wait=null}
+  if(drag)dragTo(xy(e));else if(held)ptr=xy(e);else if(!wait&&!cur&&e.pointerType!=='touch')hover(e.target===view?xy(e):null)});
+pad.addEventListener('pointerleave',()=>{if(!drag&&!held&&!wait&&!cur)hover(null)});
+const up=()=>{held=false;wait=drag=null;view.style.cursor=''};pad.addEventListener('pointerup',()=>{if(wait&&wait.h>=0){select(wait.h);sync();redraw();open('text')}else if(drag)redraw();up()});pad.addEventListener('pointercancel',up);
 function follow(now){if(!cur)return;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;
   const rope=held?S.soft*.45:0,lam=24-S.soft*.2,n=6,a=1-Math.exp(-lam*dt/n);
   const dx=ptr[0]-aim[0],dy=ptr[1]-aim[1],d=Math.hypot(dx,dy);if(d>rope){aim[0]+=dx*(d-rope)/d;aim[1]+=dy*(d-rope)/d}
   for(let i=0;i<n;i++){for(const k of[0,1]){p1[k]+=(aim[k]-p1[k])*a;p2[k]+=(p1[k]-p2[k])*a}addPt(cur,p2[0],p2[1])}
-  lay(bx,cur,cur,tail(cur));vx.clearRect(0,0,W,H);vx.drawImage(base,0,0);tip(vx,cur);
+  if(leadIn(cur)){fillBg(bx);paint(bx);cur.i=cur.d=0}using(cur.t,()=>{if(!cur.lead||cur.o)lay(bx,cur,cur,tail(cur));vx.clearRect(0,0,W,H);vx.drawImage(base,0,0);tip(vx,cur)});
   if(!held&&Math.hypot(aim[0]-p2[0],aim[1]-p2[1])<2)return finishStroke();requestAnimationFrame(follow)}
-let tuned=false; // после первой линии сами показываем ползунки, дальше раздел выбирает человек
-function finishStroke(){tip(bx,cur);strokes.push(cur);cur=null;held=false;if(!tuned){tuned=true;open('books')}show();pairs();if(late){late=false;redraw()}}
-
-/* ---------- готовые композиции: обложка крупно и целиком в кадре, книги уходят за край ---------- */
-const FOLDS=[[1260,-330],[760,-20],[270,130],[190,470],[560,480],[960,300],[960,610],[590,775]]; // линия утверждённого кадра
+let tuned=false;
+let told=false;function finishStroke(){using(cur.t,()=>tip(bx,cur));strokes.push(cur);S.sel=strokes.length-1;cur=null;held=false;if(!tuned){tuned=true;if(S.mode!=='card')open('books')}if(!told){told=true;say('Карточку можно схватить и перенести, а за угол поменять размер')}show();pairs();if(late||S.mode==='card'){late=false;redraw()}}
+const FOLDS=[[1260,-330],[760,-20],[270,130],[190,470],[560,480],[960,300],[960,610],[590,775]];
 const spline=(P,t)=>{const u=t*(P.length-1),i=Math.min(P.length-2,u|0),k=u-i,a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||c;return[0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*k+(2*a[j]-5*b[j]+4*c[j]-d[j])*k*k+(3*b[j]-a[j]-3*c[j]+d[j])*k*k*k))};
 const COMPS={fold:'Змейка',row:'Ряд',wave:'Волна',corner:'Из угла',drop:'Сверху',arc:'Дуга',fan:'Веер',loop:'Петля'};
-function compose(kind,keep){S.comp=kind;const R=keep?()=>.5:Math.random,b=obj.box,wide=W>H*1.2,m=Math.min(W,H)*.07;
+function compose(kind,keep,again=keep){settle();S.comp=kind;const n=again&&S.sel<0&&strokes.length?0:S.sel,T0=strokes[n]&&n!==S.sel?strokes[n].t:grab();if(!T0.obj)using(T0,()=>{T0.obj=obj=builtin()});const R=keep?()=>.5:Math.random,b=T0.obj.box,wide=W>H*1.2,m=Math.min(W,H)*.07;
   const fit=(fw,fh)=>Math.min(W*fw/b[2],H*fh/b[3]);let size={wave:wide?fit(.5,.8):fit(.66,.64),corner:wide?fit(.5,.8):fit(.68,.68),drop:wide?fit(.5,.74):fit(.7,.62),arc:wide?fit(.48,.76):fit(.62,.58),fan:wide?fit(.42,.72):fit(.52,.56),loop:wide?fit(.42,.74):fit(.62,.58),fold:455*Math.min(W,H)/1080}[kind];const F=S.view==='fold';if(F&&kind!=='fold')size=Math.min(W,H)*.4;
-  S.osize=F?Math.round(size):Math.round((size||Math.min(W,H)*.44)/10)*10;const k=S.osize,w=b[2]*k,h=b[3]*k,u=Math.max(w,h),s=newStroke(0,0);s.id=1;s.p=[];
+  S.osize=F?Math.round(size):Math.round((size||Math.min(W,H)*.44)/10)*10;const k=S.osize,w=b[2]*k,h=b[3]*k,u=Math.max(w,h),s=newStroke(0,0);s.t=T0;s.id=strokes[n]?n+1:strokes.length+1;s.p=[];
   if(F){S.thick=Math.min(DEEP,Math.max(6,Math.round(k*30/455)));S.gap=Math.max(4,Math.round(k*18/455))}else if(!keep){S.thick=Math.min(DEEP,Math.round(u*.05));S.gap=Math.max(6,Math.round(k*16/460))}
   const ex=W-m-w/2,ey=H-m-h/2,cx=W/2,cy=H/2,j=(R()-.5)*.3;let f,e=[ex,ey];
   if(kind==='fold'){const z=Math.min(W,H)/1080,P=FOLDS.map(([x,y],i)=>[W-1080*z+(x+(i>1&&i<6?(R()-.5)*150:0))*z,H-1080*z+(y+(i>1&&i<6?(R()-.5)*110:0))*z]);f=t=>spline(P,t)}
@@ -380,59 +398,58 @@ function compose(kind,keep){S.comp=kind;const R=keep?()=>.5:Math.random,b=obj.bo
   if(kind==='fan'){const a=(wide?1.9:1.6)+j,r=Math.hypot(w,h)/2,q=Math.atan2(-h/2,w/2),px=W*(wide?.5:.44)-w*.1,py=cy+h*.6;s.fan=a;f=t=>{const z=q-a*(1-t);return[px+Math.cos(z)*r,py+Math.sin(z)*r]}}
   if(kind==='loop'){e=[wide?W*.5:W*.46,wide?cy:H*.56];f=t=>{const z=(1-t)*Math.PI*1.1;return[e[0]+Math.sin(z)*W*.34-(1-t)*W*.5,e[1]-(1-Math.cos(z))*H*.2-(1-t)*(1-t)*H*.35]}}
   let l=0;for(let i=0;i<=500;i++){const[x,y]=f(i/500),q=s.p[s.p.length-1];if(q)l+=Math.hypot(x-q[0],y-q[1]);s.p.push([x,y,l])}
-  strokes=[s];sync();redraw()}
-
-/* ---------- панель ---------- */
+  if(strokes[n])strokes[n]=s;else{strokes.push(s);S.sel=strokes.length-1}if(strokes.length>1)S.comp=null;sync();redraw()}
 const btn=(html,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=fn;return b};
-const track=(i,v)=>{const a=+i.min,b=+i.max,p=(v-a)/(b-a),z=a<0?-a/(b-a):0,l=i.parentElement.style;l.setProperty('--l',Math.min(p,z));l.setProperty('--r',Math.max(p,z))}; // полоска от нуля до значения
+const track=(i,v)=>{const a=+i.min,b=+i.max,p=(v-a)/(b-a),z=a<0?-a/(b-a):0,l=i.parentElement.style;l.setProperty('--l',Math.min(p,z));l.setProperty('--r',Math.max(p,z))};
 const ups=[];const sync=()=>ups.forEach(f=>f());
 FORMATS.forEach(([n,w,h],i)=>{const b=btn(`<i></i><span>${n}</span><small>${w}×${h}</small>`,'fmt',()=>setFormat(i));b.style.setProperty('--w',w/52+'px');b.style.setProperty('--h',h/52+'px');b.setAttribute('aria-label',n+' '+w+' на '+h);$('formats').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.f===i))});
 const pick=(k,o)=>{obj=o;S.shape=k;if(k!=='own'&&S.cover==='own')S.cover=S.spine;S.comp?compose(S.comp,true):(sync(),redraw())};
 const CI={fold:'M30 3C16 4 5 6 5 13s8 6 13 2 12-2 9 5-7 6-11 8',row:'M3 5l8 2 8 14 10 1',wave:'M2 12c5-9 9-9 13 0s8 9 15 4',corner:'M3 3l26 26',drop:'M16 2c-6 8-6 16 0 28',arc:'M3 30C5 6 22 4 29 18',fan:'M8 28L8 6M8 28L18 8M8 28l18-12M8 28h21',loop:'M29 3C4 2 2 22 14 26s18-12 4-14'};
 for(const k in COMPS){const b=btn('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+CI[k]+'"/></svg><span>'+COMPS[k]+'</span>','tile',()=>compose(k));$('comps').append(b);ups.push(()=>{b.setAttribute('aria-pressed',S.comp===k);b.hidden=S.view==='fold'?k==='fan':k==='fold'})}
-for(const k in SHAPES){const p=SHAPES[k][1]().map(q=>q.map(v=>(16+v*26).toFixed(1)).join(' ')).join('L'),b=btn(`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M${p}Z"/></svg><span>${SHAPES[k][0]}</span>`,'tile',()=>pick(k,builtin(k)));$('shapes').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.shape===k))}
+for(const k in SHAPES){const p=SHAPES[k][1]().map(q=>q.map(v=>(16+v*26).toFixed(1)).join(' ')).join('L'),b=btn(`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M${p}Z"/></svg><span>${SHAPES[k][0]}</span>`,'tile',()=>pick(k,builtin()));$('shapes').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.shape===k))}
 let mine=null;{const b=btn('','tile',()=>{if(mine){S.cover='own';pick('own',mine)}else $('file').click()});$('shapes').append(b);let was;ups.push(()=>{b.setAttribute('aria-pressed',S.shape==='own');if(was===mine&&b.innerHTML)return;was=mine;b.innerHTML=(mine?`<img alt="" src="${thumb(mine)}">`:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7v18M7 16h18"/></svg>')+'<span>Своё</span>'})}
 function thumb(o){const c=mk(96,96),g=c.getContext('2d'),keep=[S.lw,S.cover];S.lw=0;S.cover='own';const b=o.box,was=obj;obj=o;face(g,{x:48,y:48,a:0,k:92},COL.ink,'');obj=was;[S.lw,S.cover]=keep;return c.toDataURL()}
 function seg(id,key,opts){for(const[v,n]of opts){const b=btn(n,'',()=>{S[key]=v;sync();redraw()});$(id).append(b);ups.push(()=>{b.setAttribute('aria-pressed',S[key]===v)})}}
 for(const[v,n]of[['fold','Окна'],['box','Книги']]){const b=btn(n,'',()=>look(v));$('look').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.view===v))}
-function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);S.thick=Math.min(DEEP,S.thick);if(S.shape!=='own')obj=builtin(S.shape);
+seg('plate','plate',[['v','Вертикальная'],['h','Горизонтальная']]);
+function setMode(m){if(S.mode===m)return;settle();const a=strokes[S.sel],i=strokes.map(s=>s.t.mode).lastIndexOf(m);
+  if(i>=0)select(i);else{S.mode=m;if(!(a&&bare(a.t)))S.sel=-1;if(isOwn()&&mine)obj=mine;else reshape()}
+  $('status').classList.add('off');nudge();sync();redraw();open('text');if(m==='card')$('word').focus()}
+for(const[v,n]of[['cover','Книга с обложкой'],['card','Карточка с текстом']]){const b=btn(n,'',()=>setMode(v));$('mode').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.mode===v))}
+ups.push(()=>{const c=S.mode==='card';$('cardP').hidden=!c;$('coverP').hidden=$('objP').hidden=c;$('textT').textContent=c?'Текст':'Обложка'});
+function look(v){if(S.view===v)return;const z=Math.min(W,H)/1080;S.view=v;Object.assign(S,LOOK[v]);for(const k of['osize','thick','gap'])S[k]=Math.round(S[k]*z);S.thick=Math.min(DEEP,S.thick);reshape();
   if(S.comp)compose(v==='fold'?'fold':S.comp==='fold'?'row':S.comp,true);else{sync();redraw()}}
-// «Размер» тянет за собой «Глубину» и «Шаг»: книга сохраняет пропорции; поменял глубину сам, дальше держится твоя пропорция
 const PROP={};function follow3d(was){for(const k of['thick','gap']){const p=PROP[k];if(!p||p.now!==S[k]||p.size!==was)PROP[k]={r:S[k]/was};const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,Math.round(PROP[k].r*S.osize)));PROP[k].now=S[k];PROP[k].size=S.osize}
-  // контур тоньше только у мелких книг (до 400 px), крупным он не толстеет
   if(S.lw){const z=v=>Math.min(1,v/400),p=PROP.lw;if(!p||p.now!==S.lw||p.size!==was)PROP.lw={r:S.lw/z(was)};S.lw=PROP.lw.now=Math.min(4,Math.max(.5,Math.round(PROP.lw.r*z(S.osize)*2)/2));PROP.lw.size=S.osize}}
-for(const[k,u]of Object.entries({thick:' px',spread:' %',osize:' px',lw:' px',tilt:'°',twist:'°',grow:' %',gap:' px',soft:' %'})){const i=$(k),o=i.parentElement.querySelector('output'),put=()=>{o.textContent=k==='spread'&&!S[k]?'нет':String(S[k]).replace('.',',').replace('-','\u2212')+u;track(i,S[k])};i.oninput=()=>{const was=S.osize;S[k]=+i.value;if(k==='osize'){follow3d(was);sync()}else put();redraw()};ups.push(()=>{i.value=S[k];put()})}
+for(const[k,u]of Object.entries({thick:' px',spread:' %',hues:' %',osize:' px',lw:' px',tilt:'°',twist:'°',grow:' %',gap:' px',soft:' %'})){const i=$(k),o=i.parentElement.querySelector('output'),put=()=>{o.textContent=(k==='spread'||k==='hues')&&!S[k]?'нет':String(S[k]).replace('.',',').replace('-','\u2212')+u;track(i,S[k])};i.oninput=()=>{const was=S.osize;S[k]=+i.value;if(k==='osize'){follow3d(was);sync()}else put();redraw()};ups.push(()=>{i.value=S[k];put()})}
 ups.push(()=>{view.classList.toggle('none',S.bg==='none');if($('word').value!==S.word)$('word').value=S.word;$('fix').hidden=!(photo&&S.shape==='own')});
-/* ---------- вкладки и живые сочетания цветов ---------- */
 const TABS=['obj','books','text','color','line','fmt'];let tab='color';
 function open(k,focus){tab=k;for(const n of TABS){const on=n===k,t=$('t-'+n),p=$('p-'+n);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.classList.toggle('off',!on);p.inert=!on;if(on&&focus)t.focus()}$('tray').scrollTop=0;pairs()}
 TABS.forEach((k,i)=>{$('t-'+k).onclick=()=>open(k);$('t-'+k).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)open(TABS[(i+d+TABS.length)%TABS.length],true)}});
-BGS.forEach(([k,n])=>{const b=btn('<canvas width="240" height="120"></canvas>','pair',()=>{S.bg=k;sync();redraw()});if(k==='none')b.firstChild.className='none';b.title='Фон: '+n.toLowerCase();b.setAttribute('aria-label',b.title);$('pairs').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.bg===k))});
-let pairT;function pairs(){clearTimeout(pairT);if(tab==='color')pairT=setTimeout(()=>{if(cur)return pairs();const was=S.bg;BGS.forEach(([k],i)=>{S.bg=k;const c=$('pairs').children[i].firstChild,g=c.getContext('2d'),r=render(),z=Math.max(172/W,c.height/H),w=W*z,h=H*z;g.imageSmoothingQuality='high';g.clearRect(0,0,c.width,c.height);if(k!=='none'){g.fillStyle=COL[k];g.fillRect(0,0,c.width,c.height)}g.drawImage(r,0,(c.height-h)*.6,w,h)});S.bg=was},180)} // образцы: ваша же графика на другом фоне
+BGS.forEach(([k,n])=>{const b=btn('<canvas width="240" height="120"></canvas>','pair',()=>{if(k==='photo'&&(!bgPic||S.bg===k))return $('bgF').click();S.bg=k;sync();redraw()});if(k==='photo'){b.id='bgOwn';b.insertAdjacentHTML('beforeend','<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Своё фото</span>');ups.push(()=>{b.classList.toggle('empty',!bgPic);b.title=bgPic&&S.bg==='photo'?'Заменить фото на фоне':'Фон: своё фото'})}if(k==='none')b.firstChild.className='none';b.title='Фон: '+n.toLowerCase();b.setAttribute('aria-label',b.title);$('pairs').append(b);ups.push(()=>b.setAttribute('aria-pressed',S.bg===k))});
+let pairT;function pairs(){clearTimeout(pairT);if(tab==='color')pairT=setTimeout(()=>{if(cur)return pairs();const was=S.bg;BGS.forEach(([k],i)=>{if(k==='photo'&&!bgPic)return;S.bg=k;const c=$('pairs').children[i].firstChild,g=c.getContext('2d'),r=render(),z=Math.max(172/W,c.height/H),w=W*z,h=H*z;g.imageSmoothingQuality='high';g.clearRect(0,0,c.width,c.height);if(k==='photo')photoBg(g,c.width,c.height);else if(k!=='none'){g.fillStyle=COL[k];g.fillRect(0,0,c.width,c.height)}g.drawImage(r,0,(c.height-h)*.6,w,h)});S.bg=was},180)}
 $('sticker').onchange=e=>{S.sticker=e.target.checked;redraw()};ups.push(()=>{$('sticker').checked=S.sticker;$('stL').hidden=S.shape!=='own'});
-$('word').oninput=e=>{S.word=e.target.value;redraw()};$('note').oninput=e=>{S.note=e.target.value;redraw()};ups.push(()=>{if($('note').value!==S.note)$('note').value=S.note;$('picX').hidden=!pic;$('logoX').hidden=!logo});
-async function pics(f,set){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);try{await opened(im,u);const iw=im.naturalWidth||600,ih=im.naturalHeight||600,k=/svg/.test(f.type)?1400/Math.max(iw,ih):Math.min(1,1600/Math.max(iw,ih)),c=mk(Math.max(1,Math.round(iw*k)),Math.max(1,Math.round(ih*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(c);$('say2').textContent=''}catch(e){$('say2').textContent='Файл не открылся. Подойдут PNG, JPG, WebP, логотип ещё и SVG.'}URL.revokeObjectURL(u);sync();redraw()}
-for(const[k,set]of[['pic',c=>pic=c],['logo',c=>logo=c]]){$(k+'B').onclick=()=>$(k+'F').click();$(k+'F').onchange=e=>{pics(e.target.files[0],set);e.target.value=''};$(k+'X').onclick=()=>{set(null);sync();redraw()}}
-$('shuffle').onclick=()=>{S.seed=Math.random()*1e6|0;if(S.view==='fold'){if(S.comp)return compose(S.comp);if(!S.spread){const i=BGS.findIndex(([k])=>k===S.bg);S.bg=BGS[(i+1)%3][0]}}sync();redraw()};
-$('clear').onclick=()=>{strokes=[];S.comp=null;sync();redraw()};
-/* ---------- история: снимок после каждого изменения, ползунок и набор текста склеиваются в один шаг ---------- */
+$('word').oninput=e=>{S.word=e.target.value;nudge();redraw()};$('note').oninput=e=>{S.note=e.target.value;nudge();redraw()};ups.push(()=>{if($('note').value!==S.note)$('note').value=S.note;$('picX').hidden=!pic;$('logoX').hidden=!logo;$('logoB').hidden=!!logo});
+async function pics(f,set,max=1600,out=$('say2')){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);try{await opened(im,u);const iw=im.naturalWidth||600,ih=im.naturalHeight||600,k=/svg/.test(f.type)?1400/Math.max(iw,ih):Math.min(1,max/Math.max(iw,ih)),c=mk(Math.max(1,Math.round(iw*k)),Math.max(1,Math.round(ih*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(c);out.textContent=''}catch(e){out.textContent='Файл не открылся. Подойдут PNG, JPG, WebP, логотип ещё и SVG.'}URL.revokeObjectURL(u);sync();redraw()}
+for(const[k,set]of[['pic',setPic],['logo',c=>logo=c]]){$(k+'B').onclick=()=>$(k+'F').click();$(k+'F').onchange=e=>{pics(e.target.files[0],c=>{set(c);nudge()});e.target.value=''};$(k+'X').onclick=()=>{set(null);sync();redraw()}}
+$('bgF').onchange=e=>{pics(e.target.files[0],c=>{bgPic=c;S.bg='photo'},3840,$('say3'));e.target.value=''};
+$('shuffle').onclick=()=>{S.seed=Math.random()*1e6|0;if(S.view==='fold'){if(S.comp)return compose(S.comp,false,true);if(!S.spread&&!S.hues&&S.bg!=='photo'){const i=BGS.findIndex(([k])=>k===S.bg);S.bg=BGS[(i+1)%3][0]}}sync();redraw()};
+$('clear').onclick=()=>{strokes=[];S.sel=-1;S.comp=null;sync();redraw()};
 let past=[],now=-1,keepT;
-const same=(a,b)=>a.S===b.S&&a.obj===b.obj&&a.pic===b.pic&&a.logo===b.logo&&a.strokes.length===b.strokes.length&&a.strokes.every((s,i)=>s.p===b.strokes[i].p);
-function commit(){clearTimeout(keepT);keepT=0;if(cur||!obj)return;const n={S:JSON.stringify(S),obj,mine,photo:photo&&{...photo},pic,logo,strokes:strokes.map(s=>({...s}))};
+const same=(a,b)=>a.S===b.S&&a.obj===b.obj&&a.pic===b.pic&&a.logo===b.logo&&a.bgPic===b.bgPic&&a.strokes.length===b.strokes.length&&a.strokes.every((s,i)=>s.p===b.strokes[i].p);
+function commit(){clearTimeout(keepT);keepT=0;if(cur||!obj)return;const n={S:JSON.stringify(S),obj,mine,photo:photo&&{...photo},pic,logo,bgPic,strokes:strokes.map(s=>({...s}))};
   if(now<0||!same(n,past[now])){past=past.slice(Math.max(0,now-59),now+1);past.push(n);now=past.length-1}marks()}
 function keep(){clearTimeout(keepT);keepT=setTimeout(commit,400)}
 const marks=()=>{$('undo').disabled=now<1;$('redo').disabled=now>=past.length-1};
-function step(d){if(cur)return;commit();const n=past[now+d];if(!n)return;now+=d;Object.assign(S,JSON.parse(n.S));({obj,mine,pic,logo}=n);photo=n.photo&&{...n.photo};strokes=n.strokes.map(s=>({...s}));
+function step(d){if(cur)return;commit();const n=past[now+d];if(!n)return;now+=d;Object.assign(S,JSON.parse(n.S));({obj,mine,pic,logo,bgPic}=n);photo=n.photo&&{...n.photo};strokes=n.strokes.map(s=>({...s}));
   const[,w,h]=FORMATS[S.f];if(w!==W||h!==H){W=w;H=h;view.width=base.width=W;view.height=base.height=H;fit()}sync();redrawNow();marks()}
-for(const t of['pointerdown','click'])addEventListener(t,e=>{if(e.target===view)return;if(cur&&!held)finishStroke();commit()},true); // быстрые клики подряд не склеиваются в один шаг
+for(const t of['pointerdown','click'])addEventListener(t,e=>{if(e.target===view)return;if(cur&&!held)finishStroke();commit()},true);
 $('undo').onclick=()=>step(-1);$('redo').onclick=()=>step(1);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.code==='KeyZ'&&!/text/.test(e.target.type||'')){e.preventDefault();if($('fixD').open)$('fixU').click();else if(!$('camD').open)step(e.shiftKey?1:-1)}});
 function fit(){const r=$('fit'),k=Math.min(r.clientWidth/W,r.clientHeight/H);view.style.width=Math.max(40,W*k)+'px';view.style.height=Math.max(40,H*k)+'px'}
-function setFormat(i){const[,w,h]=FORMATS[i],kx=w/W,ky=h/H;for(const s of strokes){let l=0;s.p=s.p.map(([x,y],j,a)=>{const n=[x*kx,y*ky];if(j)l+=Math.hypot(n[0]-a[j-1][0]*kx,n[1]-a[j-1][1]*ky);return[...n,l]})}
+function setFormat(i){const[,w,h]=FORMATS[i],kx=w/W,ky=h/H;for(const s of strokes){let l=0;s.p=s.p.map(([x,y],j,a)=>{const n=[x*kx,y*ky];if(j)l+=Math.hypot(n[0]-a[j-1][0]*kx,n[1]-a[j-1][1]*ky);return[...n,l]});if(s.o)s.o=s.p[1][2]}
   S.f=i;W=w;H=h;view.width=base.width=W;view.height=base.height=H;sync();fit();if(S.comp&&strokes.length)compose(S.comp,true);else redraw()}
 new ResizeObserver(fit).observe($('fit'));
-
-/* ---------- файлы, камера, правка выреза ---------- */
 async function useFile(f){const before=obj;await takeFile(f);if(obj!==before){S.cover='own';sync();redraw()}}
 $('load').onclick=()=>$('file').click();$('file').onchange=e=>{useFile(e.target.files[0]);e.target.value=''};
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
@@ -456,16 +473,13 @@ let fl=null;const dab=e=>{const f=$('fixC'),r=f.getBoundingClientRect(),{w,h}=ph
 $('fixC').onpointerdown=e=>{fl=null;eds.push(ed.slice());if(eds.length>12)eds.shift();$('fixU').disabled=false;$('fixE').textContent='';$('fixC').setPointerCapture(e.pointerId);$('fixC').dataset.on=1;dab(e)};$('fixC').onpointermove=e=>{if($('fixC').dataset.on)dab(e)};$('fixC').onpointerup=$('fixC').onpointercancel=()=>{delete $('fixC').dataset.on};
 $('fixX').onclick=()=>$('fixD').close();
 $('fixOk').onclick=()=>{const o=fromMask(ed,photo.w,photo.h,photo.c,true);if(!o)return $('fixE').textContent='Объекта не осталось. Верните часть кистью.';photo.al=ed;$('fixD').close();const w=S.word;setObj(o,'Вырез поправлен.');S.word=w;S.cover='own';sync();redraw()};
-
-/* ---------- PNG ---------- */
 let zoom=1;for(const z of[1,2,4]){const b=btn(z+'×','',()=>{zoom=z;zs()});b.dataset.z=z;$('zoom').append(b)}
 function zs(){for(const b of $('zoom').children)b.setAttribute('aria-pressed',+b.dataset.z===zoom);$('px').textContent=W*zoom+'×'+H*zoom}ups.push(zs);
 function render(n=1){const c=mk(W*n,H*n),g=c.getContext('2d');g.scale(n,n);fillBg(g);paint(g);return c}
 $('save').onclick=()=>render(zoom).toBlob(b=>{if(!b)return say('Такой большой файл здесь не собрался. Выберите размер поменьше во вкладке «Формат».',1);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grafika-${W*zoom}x${H*zoom}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
-
-obj=builtin('book');open('color');setFormat(0);compose('fold',true);say('Зажмите и ведите по холсту');
+obj=builtin();open('color');setFormat(0);compose('fold',true);say('Зажмите и ведите по холсту');
 document.fonts.load('700 1em Oswald','ДАЙ').then(redraw,()=>{});
-if(/[?&]test/.test(location.search))window.__g={S,look,mix:i=>S.bg=BGS[i][0],pics,setPic:c=>pic=c,setLogo:c=>logo=c,pick,builtin,sync,redraw,redrawNow,compose,setFormat,render,takeFile:useFile,get obj(){return obj},get strokes(){return strokes},set strokes(v){strokes=v},newStroke,addPt};
+if(/[?&]test/.test(location.search))window.__g={S,hit,corners,settle,commit,setMode,look,mix:i=>S.bg=BGS[i][0],pics,setPic,get words(){return words},setLogo:c=>logo=c,pick,builtin,sync,redraw,redrawNow,compose,setFormat,render,takeFile:useFile,get obj(){return obj},get strokes(){return strokes},set strokes(v){strokes=v},newStroke,addPt};
 </script>
 </body>
 </html>
